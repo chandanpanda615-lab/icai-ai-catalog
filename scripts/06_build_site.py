@@ -14,6 +14,7 @@ from pathlib import Path
 BASE_DIR = Path("/Users/souravkhandelwal/Documents/icai-ai-catalog")
 DB_PATH = BASE_DIR / "icai_ai.db"
 OUT_JSON = BASE_DIR / "docs/data.json"
+OUT_JS = BASE_DIR / "docs/data.js"
 
 STOPWORDS = {
     "the", "and", "for", "with", "that", "this", "from", "are", "was", "were", "will",
@@ -176,9 +177,11 @@ def main() -> None:
     }
 
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    raw_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    OUT_JSON.write_text(raw_json, encoding="utf-8")
+    OUT_JS.write_text(f"window.ICAI_CATALOG_DATA = {raw_json};\n", encoding="utf-8")
 
-    print(f"Wrote {OUT_JSON} ({OUT_JSON.stat().st_size/1024:.1f} KB)")
+    print(f"Wrote {OUT_JSON} ({OUT_JSON.stat().st_size/1024:.1f} KB) + {OUT_JS.name}")
     print(f"Total items: {len(items)} | Unique clusters: {len(clusters)} | Offline/Privacy-ready: {offline_count}")
     print("\nClean Domain Breakdown:")
     for d, cnt in domain_counts.most_common():

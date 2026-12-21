@@ -3,169 +3,699 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICAI AI Use Cases Catalog — Searchable & Deduplicated</title>
+  <title>ICAI AI Index — Use Cases as CAs Actually Build Them</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.14);
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.14);
+      --paper: #FAF7F0;
+      --paper-deep: #F3EEE3;
+      --card: #FFFDF8;
+      --ink: #1C1917;
+      --ink-soft: #44403C;
+      --muted: #78716C;
+      --line: #E6DFD3;
+      --line-strong: #D4CBB9;
+      --terra: #93381B;
+      --terra-card: #8B3418;
+      --terra-soft: #F7EAE4;
+      --cobalt: #1E3A7A;
+      --cobalt-soft: #E8EEF9;
+      --forest: #24543B;
+      --forest-soft: #E6F2EB;
+      --amber: #9A6700;
+      --amber-soft: #FDF3DC;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 16px 64px; }
-    header { margin-bottom: 20px; }
-    h1 { margin: 0 0 6px; font-size: 1.75rem; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); font-size: 0.95rem; margin: 0; }
-    .stats {
-      display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px;
+
+    /* Top Editorial Masthead */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-    .stat {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 14px; font-size: 0.88rem;
+    .masthead-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .stat strong { color: var(--accent); font-size: 1.05rem; margin-right: 4px; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--terra); }
+    .nav-cta {
+      background: var(--ink);
+      color: #FFFDF8 !important;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.86rem;
+    }
+    .nav-cta:hover { background: var(--terra); }
+    @media (max-width: 780px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Asymmetric Editorial Hero (inspired by maatirakatha.com) */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; gap: 36px; padding: 36px 0 36px; }
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin: 0 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .eyebrow-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--terra);
+      display: inline-block;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 4.8vw, 3.85rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      color: var(--ink);
+    }
+    .hero h1 .accent-line {
+      color: var(--terra);
+      display: block;
+    }
+    .hero-deck {
+      font-size: 1.03rem;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin: 0 0 28px;
+      line-height: 1.65;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--ink);
+      transition: all 0.16s ease;
+      font-family: var(--sans);
+    }
+    .pill-dark {
+      background: var(--ink);
+      color: #FFFDF8;
+    }
+    .pill-dark:hover { background: var(--terra); border-color: var(--terra); }
+    .pill-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+    .pill-outline:hover { border-color: var(--ink); background: var(--card); }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+    }
+    .quick-links button {
+      background: none;
+      border: none;
+      padding: 0 0 2px;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--line-strong);
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .quick-links button:hover {
+      color: var(--terra);
+      border-bottom-color: var(--terra);
+    }
+
+    /* Right Hero: The 60-Second View — 3 Tilted Archival Cards */
+    .view60-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 14px 4px;
+    }
+    .stack-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stat-card {
+      border-radius: 16px;
+      padding: 20px 24px;
+      color: #FFFDF8;
+      cursor: pointer;
+      border: none;
+      text-align: left;
+      width: 100%;
+      box-shadow: 0 10px 24px rgba(28, 25, 23, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-family: var(--sans);
+    }
+    .stat-card:hover {
+      transform: rotate(0deg) translateY(-2px) !important;
+      box-shadow: 0 14px 30px rgba(28, 25, 23, 0.14);
+    }
+    .stat-card.c-terra { background: var(--terra-card); transform: rotate(-1.2deg); }
+    .stat-card.c-cobalt { background: var(--cobalt); transform: rotate(1deg); }
+    .stat-card.c-forest { background: var(--forest); transform: rotate(-0.8deg); }
+    .stat-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+    .stat-card-num {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .stat-card-arrow { font-size: 1.1rem; opacity: 0.85; }
+    .stat-card-sub {
+      font-size: 0.88rem;
+      opacity: 0.92;
+      margin-bottom: 12px;
+    }
+    .stat-card-foot {
+      border-top: 1px solid rgba(255, 253, 248, 0.22);
+      padding-top: 10px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      opacity: 0.82;
+      letter-spacing: 0.02em;
+    }
+
+    /* Catalog Controls Section */
+    .catalog-head {
+      padding: 36px 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .catalog-head h2 {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 500;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .count-bar {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     .controls {
-      display: grid; grid-template-columns: 1fr auto auto; gap: 10px;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
       margin-bottom: 14px;
     }
     @media (max-width: 760px) { .controls { grid-template-columns: 1fr; } }
     input[type="search"], select {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 11px 14px; font-size: 0.95rem; outline: none;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+      font-family: var(--sans);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    input[type="search"]:focus, select:focus { border-color: var(--accent); }
+    input[type="search"]::placeholder { color: var(--muted); }
+    input[type="search"]:focus, select:focus {
+      border-color: var(--terra);
+      box-shadow: 0 0 0 3px var(--terra-soft);
+    }
+
     .toggles {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
-      margin-bottom: 14px; font-size: 0.9rem; color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
     }
-    .toggles label {
-      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      background: var(--card); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 999px; color: var(--text);
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s, background 0.15s;
     }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .toggle-pill:hover { border-color: var(--line-strong); }
+    .toggle-pill input { accent-color: var(--terra); cursor: pointer; }
+
+    /* Category Filter Strip */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
     .chip {
-      background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer;
+      background: var(--paper-deep);
+      color: var(--ink-soft);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-family: var(--sans);
+      font-weight: 500;
+      cursor: pointer;
       transition: all 0.15s;
     }
-    .chip:hover { border-color: var(--accent); color: var(--text); }
-    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-    .count-bar { color: var(--muted); font-size: 0.88rem; margin-bottom: 12px; }
+    .chip:hover { border-color: var(--line-strong); background: var(--card); }
+    .chip.active {
+      background: var(--ink);
+      color: #FFFDF8;
+      border-color: var(--ink);
+    }
+    .chip .chip-n {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      opacity: 0.72;
+      margin-left: 4px;
+    }
+
+    /* Editorial Cards Grid */
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
+    @media (max-width: 840px) { .grid { grid-template-columns: 1fr; } }
+
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .card h3 { margin: 0; font-size: 1.04rem; line-height: 1.3; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(28, 25, 23, 0.05);
+    }
+    .card-eyebrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-label {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--terra);
+      font-weight: 500;
+    }
+    .card-badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .badge {
-      font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 999px;
-      white-space: nowrap;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
-    .b-domain { background: var(--accent-soft); color: var(--accent); }
-    .b-offline { background: var(--green-soft); color: var(--green); }
+    .b-offline { background: var(--forest-soft); color: var(--forest); }
     .b-nov { background: var(--amber-soft); color: var(--amber); }
-    .b-clone { background: #334155; color: #cbd5e1; }
-    .meta { font-size: 0.8rem; color: var(--muted); }
-    .field { font-size: 0.88rem; }
-    .field strong { color: #cbd5e1; }
-    .stack { display: flex; flex-wrap: wrap; gap: 5px; }
+    .b-nov-5 { background: var(--terra-soft); color: var(--terra); font-weight: 600; }
+    .b-clone { background: var(--paper-deep); color: var(--muted); }
+
+    .card h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.42rem;
+      font-weight: 500;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .byline {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: -6px;
+    }
+    .problem-txt {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+    .problem-txt strong { color: var(--ink); font-weight: 600; }
+    .idea-box {
+      background: var(--paper);
+      border-left: 3px solid var(--terra);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.89rem;
+      color: var(--ink);
+    }
+    .idea-box span {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terra);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .io-strip {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+    .io-strip strong { color: var(--ink); font-weight: 600; }
+
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag {
-      font-size: 0.74rem; background: #0f172a; border: 1px solid var(--border);
-      color: #cbd5e1; padding: 2px 8px; border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      background: var(--paper-deep);
+      color: var(--ink-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
     }
-    .links { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
     .btn {
-      text-decoration: none; font-size: 0.82rem; font-weight: 600;
-      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
-      color: var(--text); background: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      background: var(--card);
+      transition: all 0.15s;
     }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-yt { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
-    .btn-yt:hover { border-color: #ef4444; color: #fecaca; }
+    .btn:hover { border-color: var(--ink); background: var(--paper-deep); }
+    .btn-yt {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #FFFDF8;
+    }
+    .btn-yt:hover { background: #772B12; border-color: #772B12; color: #FFFDF8; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
     footer {
-      margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.82rem;
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
-    footer a { color: var(--accent); }
+    footer a { color: var(--terra); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>ICAI AI Use Cases Catalog</h1>
-      <p class="sub">Searchable, deduplicated index of AI tools built by Chartered Accountants for ICAI AI Hackathons. Filter by real manual problem, domain, offline privacy, or tech stack.</p>
-      <div class="stats" id="stats"></div>
-    </header>
-
-    <div class="controls">
-      <input id="q" type="search" placeholder="Search problem, tool, Tally, Ind AS 118, GSTR-2B, Form 3CD, author..." />
-      <select id="novelty">
-        <option value="0">All novelty scores</option>
-        <option value="5">5★ Standout only</option>
-        <option value="4">4★+ Strong & above</option>
-        <option value="3">3★+ Solid & above</option>
-      </select>
-      <select id="sort">
-        <option value="newest">Sort: Newest first</option>
-        <option value="novelty">Sort: Highest novelty</option>
-        <option value="clones">Sort: Most repeated problems</option>
-      </select>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">CA</span>
+        <span>ICAI AI Index</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#catalog">Catalog</a>
+        <a href="#catalog" onclick="quickFilter('offline')">Offline-First</a>
+        <a href="#catalog" onclick="quickFilter('standout')">5★ Standouts</a>
+        <a href="https://ai.icai.org/usecases.php" target="_blank" rel="noopener">Official Portal</a>
+        <a class="nav-cta" href="#catalog">Explore Index</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="toggles">
-      <label><input type="checkbox" id="uniqueOnly" checked /> Unique ideas only (hide near-duplicates)</label>
-      <label><input type="checkbox" id="offlineOnly" /> Offline / Privacy-first only</label>
-      <label><input type="checkbox" id="ytOnly" /> Has YouTube demo link</label>
-    </div>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">
+          <span>ICAI AI Committee</span>
+          <span class="eyebrow-dot"></span>
+          <span>Hackathons S1–S6</span>
+          <span class="eyebrow-dot"></span>
+          <span id="heroDate">Updated Dec 2026</span>
+        </p>
+        <h1>
+          ICAI AI Use Cases…
+          <span class="accent-line">as CAs actually build them.</span>
+        </h1>
+        <p class="hero-deck">
+          A clean, deduplicated field index of real AI tools built by Indian Chartered Accountants across audit, GST, income tax, Ind AS, MCA, and advisory. Filter by exact manual bottleneck — not vague portal tags.
+        </p>
+        <div class="hero-actions">
+          <a class="pill pill-dark" href="#catalog">Browse all use cases</a>
+          <button class="pill pill-outline" type="button" onclick="quickFilter('standout')">View 5★ standouts</button>
+        </div>
+        <div class="quick-links">
+          <button type="button" onclick="quickFilter('offline')">Offline &amp; privacy-first</button>
+          <button type="button" onclick="quickDomain('Statutory Audit & Financial Reporting')">Statutory Audit &amp; Ind AS</button>
+          <button type="button" onclick="quickDomain('GST & Indirect Tax')">GST &amp; ITC</button>
+          <button type="button" onclick="quickDomain('Tax Audit & Income Tax')">Tax Audit &amp; 3CD</button>
+        </div>
+      </div>
 
-    <div class="chips" id="domainChips"></div>
-    <div class="count-bar" id="countBar">Loading catalog...</div>
-    <div class="grid" id="grid"></div>
+      <div>
+        <p class="view60-label">The 60-Second View</p>
+        <div class="stack-cards" id="stackCards"></div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="catalog-head">
+        <h2>Browse by Domain &amp; Problem</h2>
+        <div class="count-bar" id="countBar">Loading catalog…</div>
+      </div>
+
+      <div class="controls">
+        <input id="q" type="search" placeholder="Search problem, tool, Tally, Ind AS 118, GSTR-2B, Form 3CD, author…" />
+        <select id="novelty">
+          <option value="0">All novelty scores</option>
+          <option value="5">5★ Standout only</option>
+          <option value="4">4★+ Strong &amp; above</option>
+          <option value="3">3★+ Solid &amp; above</option>
+        </select>
+        <select id="sort">
+          <option value="newest">Sort: Newest first</option>
+          <option value="novelty">Sort: Highest novelty</option>
+          <option value="clones">Sort: Most repeated problems</option>
+        </select>
+      </div>
+
+      <div class="toggles">
+        <label class="toggle-pill"><input type="checkbox" id="uniqueOnly" checked /> Unique ideas only</label>
+        <label class="toggle-pill"><input type="checkbox" id="offlineOnly" /> Offline / Privacy-first</label>
+        <label class="toggle-pill"><input type="checkbox" id="ytOnly" /> Has YouTube demo</label>
+      </div>
+
+      <div class="chips" id="domainChips"></div>
+      <div class="grid" id="grid"></div>
+    </section>
 
     <footer>
-      All credit belongs to the <a href="https://ai.icai.org/" target="_blank" rel="noopener">ICAI AI Committee</a> and the original Chartered Accountant presenters. Every card links directly to the official ICAI portal page or YouTube demo. Raw portal text is not mirrored.
+      <div>All credit belongs to the <a href="https://ai.icai.org/" target="_blank" rel="noopener">ICAI AI Committee</a> and every Chartered Accountant presenter.</div>
+      <div>Every card links directly to the official ICAI portal or YouTube demo. Raw portal text is not mirrored.</div>
     </footer>
-  </div>
+  </main>
 
+  <!-- Loads locally via file:// AND on GitHub Pages with zero CORS issues -->
+  <script src="./data.js"></script>
   <script>
     let DATA = null;
     let activeDomain = "ALL";
 
     const esc = (s) => (s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    function renderStats() {
-      document.getElementById("stats").innerHTML = `
-        <div class="stat"><strong>${DATA.total_items}</strong> Total use cases</div>
-        <div class="stat"><strong>${DATA.unique_clusters}</strong> Unique ideas</div>
-        <div class="stat"><strong>${DATA.offline_ready_count}</strong> Offline / Privacy-ready</div>
-        <div class="stat">Updated <strong>${esc(DATA.generated_at)}</strong></div>
+    function quickFilter(mode) {
+      activeDomain = "ALL";
+      document.getElementById("q").value = "";
+      document.getElementById("offlineOnly").checked = (mode === "offline");
+      document.getElementById("ytOnly").checked = (mode === "yt");
+      document.getElementById("novelty").value = (mode === "standout") ? "5" : "0";
+      document.getElementById("sort").value = (mode === "standout") ? "novelty" : "newest";
+      renderChips();
+      renderCards();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function quickDomain(domainName) {
+      activeDomain = domainName;
+      document.getElementById("offlineOnly").checked = false;
+      document.getElementById("novelty").value = "0";
+      renderChips();
+      renderCards();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderHeroCards() {
+      const standouts = DATA.items.filter(i => i.novelty_score >= 5).length;
+      const ytCount = DATA.items.filter(i => i.youtube_url).length;
+      document.getElementById("heroDate").textContent = "Updated " + DATA.generated_at;
+      document.getElementById("stackCards").innerHTML = `
+        <button class="stat-card c-terra" type="button" onclick="quickFilter('all')">
+          <div class="stat-card-top">
+            <span class="stat-card-num">${DATA.total_items} use cases</span>
+            <span class="stat-card-arrow">→</span>
+          </div>
+          <div class="stat-card-sub">Segregated across ${DATA.domains.length} clean CA practice domains</div>
+          <div class="stat-card-foot">${DATA.unique_clusters} unique ideas · ${ytCount} direct YouTube links</div>
+        </button>
+        <button class="stat-card c-cobalt" type="button" onclick="quickFilter('standout')">
+          <div class="stat-card-top">
+            <span class="stat-card-num">${standouts} standouts</span>
+            <span class="stat-card-arrow">→</span>
+          </div>
+          <div class="stat-card-sub">5★ original domain engines — zero generic wrappers</div>
+          <div class="stat-card-foot">Ind AS 118 · RevGuard · ValuAI · RERai · ListAIble</div>
+        </button>
+        <button class="stat-card c-forest" type="button" onclick="quickFilter('offline')">
+          <div class="stat-card-top">
+            <span class="stat-card-num">${DATA.offline_ready_count} offline-ready</span>
+            <span class="stat-card-arrow">→</span>
+          </div>
+          <div class="stat-card-sub">Local-first desktop apps &amp; PII-masking privacy shields</div>
+          <div class="stat-card-foot">Built for real CA firms that never upload client books</div>
+        </button>
       `;
     }
 
     function renderChips() {
       const el = document.getElementById("domainChips");
-      const allBtn = `<button class="chip ${activeDomain === "ALL" ? "active" : ""}" data-d="ALL">All (${DATA.total_items})</button>`;
+      const allBtn = `<button class="chip ${activeDomain === "ALL" ? "active" : ""}" data-d="ALL">All Domains <span class="chip-n">${DATA.total_items}</span></button>`;
       const btns = DATA.domains.map(d =>
-        `<button class="chip ${activeDomain === d.name ? "active" : ""}" data-d="${esc(d.name)}">${esc(d.name)} (${d.count})</button>`
+        `<button class="chip ${activeDomain === d.name ? "active" : ""}" data-d="${esc(d.name)}">${esc(d.name)} <span class="chip-n">${d.count}</span></button>`
       ).join("");
       el.innerHTML = allBtn + btns;
       el.querySelectorAll(".chip").forEach(btn => {
@@ -210,43 +740,63 @@
         list.sort((a, b) => b.id - a.id);
       }
 
-      document.getElementById("countBar").textContent = `Showing ${list.length} of ${DATA.total_items} use cases`;
+      document.getElementById("countBar").textContent = `SHOWING ${list.length} OF ${DATA.total_items} USE CASES`;
+
+      if (!list.length) {
+        document.getElementById("grid").innerHTML = `<div class="empty-state">No use cases match your current filters. Try clearing the search or switching domain.</div>`;
+        return;
+      }
 
       document.getElementById("grid").innerHTML = list.map(it => `
         <article class="card">
-          <div class="card-top">
-            <h3>${esc(it.project_name)}</h3>
-            <span class="badge b-nov">${it.novelty_score}★</span>
+          <div class="card-eyebrow">
+            <span class="cat-label">${esc(it.domain)}</span>
+            <div class="card-badges">
+              ${it.offline_ready ? `<span class="badge b-offline">Offline / Privacy</span>` : ""}
+              ${it.cluster_size > 1 ? `<span class="badge b-clone">+${it.cluster_size - 1} similar</span>` : ""}
+              <span class="badge ${it.novelty_score >= 5 ? "b-nov-5" : "b-nov"}">${it.novelty_score}★</span>
+            </div>
           </div>
-          <div class="badges">
-            <span class="badge b-domain">${esc(it.domain)}</span>
-            ${it.offline_ready ? `<span class="badge b-offline">Offline / Privacy</span>` : ""}
-            ${it.cluster_size > 1 ? `<span class="badge b-clone">+${it.cluster_size - 1} similar</span>` : ""}
+
+          <h3>${esc(it.project_name)}</h3>
+          <div class="byline">${esc(it.author)}${it.published_date ? " · " + esc(it.published_date) : ""}${it.target_user ? " · For " + esc(it.target_user) : ""}</div>
+
+          <p class="problem-txt"><strong>Problem:</strong> ${esc(it.core_problem)}</p>
+
+          <div class="idea-box">
+            <span>Unique Idea</span>
+            ${esc(it.unique_idea)}
           </div>
-          <div class="meta">${esc(it.author)}${it.published_date ? " · " + esc(it.published_date) : ""}${it.target_user ? " · For: " + esc(it.target_user) : ""}</div>
-          <div class="field"><strong>Problem:</strong> ${esc(it.core_problem)}</div>
-          <div class="field"><strong>Unique idea:</strong> ${esc(it.unique_idea)}</div>
-          ${it.inputs ? `<div class="field"><strong>Inputs → Outputs:</strong> ${esc(it.inputs)} → ${esc(it.outputs)}</div>` : ""}
+
+          ${it.inputs ? `<div class="io-strip"><strong>Inputs → Outputs:</strong> ${esc(it.inputs)} → ${esc(it.outputs)}</div>` : ""}
+
           ${(it.tech_stack && it.tech_stack.length) ? `<div class="stack">${it.tech_stack.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
-          <div class="links">
-            ${it.youtube_url ? `<a class="btn btn-yt" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">Watch on YouTube</a>` : ""}
-            ${it.portal_url ? `<a class="btn" href="${esc(it.portal_url)}" target="_blank" rel="noopener">ICAI Portal</a>` : ""}
+
+          <div class="card-actions">
+            ${it.youtube_url ? `<a class="btn btn-yt" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ""}
+            ${it.portal_url ? `<a class="btn" href="${esc(it.portal_url)}" target="_blank" rel="noopener">ICAI Portal Page ↗</a>` : ""}
           </div>
         </article>
       `).join("");
     }
 
-    fetch("./data.json")
-      .then(r => r.json())
-      .then(d => {
-        DATA = d;
-        renderStats();
-        renderChips();
-        renderCards();
-      })
-      .catch(err => {
-        document.getElementById("countBar").textContent = "Could not load data.json (open via local server or GitHub Pages): " + err;
-      });
+    function boot(d) {
+      DATA = d;
+      renderHeroCards();
+      renderChips();
+      renderCards();
+    }
+
+    if (window.ICAI_CATALOG_DATA) {
+      boot(window.ICAI_CATALOG_DATA);
+    } else {
+      fetch("./data.json")
+        .then(r => r.json())
+        .then(boot)
+        .catch(err => {
+          document.getElementById("countBar").textContent = "Could not load catalog data: " + err;
+        });
+    }
 
     ["q", "novelty", "sort", "uniqueOnly", "offlineOnly", "ytOnly"].forEach(id => {
       document.getElementById(id).addEventListener("input", renderCards);
