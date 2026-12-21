@@ -44,6 +44,7 @@
       font-family: var(--sans);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     /* Sticky Fintech Navbar */
@@ -58,11 +59,11 @@
     .nav-inner {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
     .brand {
       display: inline-flex;
@@ -127,39 +128,41 @@
     .wrap {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 0 24px 80px;
+      padding: 0 20px 80px;
     }
 
     /* Clean Fintech Hero Band */
     .hero-band {
-      background: linear-gradient(180deg, #F8FAFF 0%, #FFFFFF 100%);
+      background: linear-gradient(180deg, #F5F8FF 0%, #FFFFFF 100%);
       border-bottom: 1px solid var(--border);
     }
     .hero {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 48px 24px 40px;
+      padding: 44px 20px 40px;
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 40px;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 36px;
       align-items: center;
     }
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; padding: 32px 24px; gap: 28px; }
+      .hero { grid-template-columns: 1fr; padding: 28px 16px 32px; gap: 24px; }
     }
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 7px;
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: var(--blue);
       background: var(--blue-soft);
       border: 1px solid var(--blue-border);
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      max-width: 100%;
     }
     .live-dot {
       width: 7px;
@@ -290,20 +293,35 @@
     .bars { display: flex; flex-direction: column; gap: 8px; }
     .bar-row {
       display: grid;
-      grid-template-columns: 175px 1fr 34px;
+      grid-template-columns: 205px 1fr 34px;
       align-items: center;
       gap: 10px;
       background: transparent;
       border: none;
-      padding: 4px 6px;
+      padding: 5px 6px;
       border-radius: 6px;
       cursor: pointer;
       text-align: left;
+      width: 100%;
       font-family: var(--sans);
       transition: background 0.14s;
     }
+    .hero > div { min-width: 0; }
+    .domain-card { min-width: 0; max-width: 100%; }
+    @media (max-width: 560px) {
+      .nav-inner { padding: 10px 14px; }
+      .nav-cta { padding: 7px 11px; font-size: 0.76rem; }
+      .hero { padding: 24px 14px 28px; }
+      .wrap { padding: 0 14px 64px; }
+      .status-badge { font-size: 0.64rem; line-height: 1.35; border-radius: 10px; }
+      .hero h1 { font-size: 1.8rem; }
+      .bar-row { grid-template-columns: 120px 1fr 28px; gap: 8px; }
+      .domain-card { padding: 14px; }
+      .domain-card-head span { display: none; }
+    }
     .bar-row:hover { background: var(--blue-soft); }
     .bar-name {
+      display: block;
       font-size: 0.8rem;
       font-weight: 500;
       color: var(--ink-2);
@@ -312,19 +330,24 @@
       text-overflow: ellipsis;
     }
     .bar-track {
-      height: 8px;
+      display: block;
+      width: 100%;
+      height: 9px;
       background: var(--surface-2);
       border-radius: 999px;
       overflow: hidden;
     }
     .bar-fill {
+      display: block;
       height: 100%;
-      background: var(--blue);
+      background: linear-gradient(90deg, #1D4ED8 0%, #3B82F6 100%);
       border-radius: 999px;
     }
-    .bar-row:nth-child(2) .bar-fill { background: #2563EB; }
-    .bar-row:nth-child(3) .bar-fill { background: var(--emerald); }
+    .bar-row:nth-child(2) .bar-fill { background: linear-gradient(90deg, #0284C7 0%, #38BDF8 100%); }
+    .bar-row:nth-child(3) .bar-fill { background: linear-gradient(90deg, #059669 0%, #34D399 100%); }
+    .bar-row:nth-child(4) .bar-fill { background: linear-gradient(90deg, #D97706 0%, #FBBF24 100%); }
     .bar-num {
+      display: block;
       font-family: var(--mono);
       font-size: 0.76rem;
       font-weight: 600;
