@@ -3,30 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICAI AI Index — Use Cases as CAs Actually Build Them</title>
+  <title>ICAI AI Ledger — Searchable Index of Chartered Accountant AI Tools</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #FAF7F0;
-      --paper-deep: #F3EEE3;
-      --card: #FFFDF8;
-      --ink: #1C1917;
-      --ink-soft: #44403C;
-      --muted: #78716C;
-      --line: #E6DFD3;
-      --line-strong: #D4CBB9;
-      --terra: #93381B;
-      --terra-card: #8B3418;
-      --terra-soft: #F7EAE4;
-      --cobalt: #1E3A7A;
-      --cobalt-soft: #E8EEF9;
-      --forest: #24543B;
-      --forest-soft: #E6F2EB;
-      --amber: #9A6700;
-      --amber-soft: #FDF3DC;
-      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --paper: #FAF8F4;
+      --paper-tint: #F2EFE7;
+      --card: #FFFFFF;
+      --ink: #161513;
+      --ink-2: #3F3D39;
+      --muted: #736F68;
+      --line: #E4DFD4;
+      --line-strong: #CCC4B4;
+      --teal: #114B5F;
+      --teal-soft: #E6F1F4;
+      --ochre: #B44B1E;
+      --ochre-soft: #FBECE5;
+      --sage: #1E6346;
+      --sage-soft: #E6F3EC;
+      --gold: #9A6700;
+      --gold-soft: #FDF3DC;
+      --serif: "Fraunces", Georgia, serif;
       --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -42,19 +41,19 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Editorial Masthead */
+    /* Top Broadsheet Masthead */
     .masthead {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(250, 247, 240, 0.92);
+      z-index: 50;
+      background: rgba(250, 248, 244, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
     .masthead-inner {
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 13px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -66,541 +65,768 @@
       gap: 10px;
       text-decoration: none;
       color: var(--ink);
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
     }
-    .brand-mark {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      border: 1.5px solid var(--ink);
+    .brand-seal {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--teal);
+      color: #FFF;
       display: grid;
       place-items: center;
       font-family: var(--mono);
       font-size: 0.72rem;
-      font-weight: 500;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
-    .nav-links {
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      border-left: 1px solid var(--line-strong);
+      padding-left: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    @media (max-width: 680px) { .brand-tag { display: none; } }
+
+    .nav {
       display: flex;
       align-items: center;
       gap: 22px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 500;
     }
-    .nav-links a {
+    .nav a {
       text-decoration: none;
-      color: var(--ink-soft);
+      color: var(--ink-2);
       transition: color 0.15s;
     }
-    .nav-links a:hover { color: var(--terra); }
-    .nav-cta {
-      background: var(--ink);
-      color: #FFFDF8 !important;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-weight: 500;
-      font-size: 0.86rem;
+    .nav a:hover { color: var(--teal); }
+    .nav-btn {
+      background: var(--teal);
+      color: #FFF !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
     }
-    .nav-cta:hover { background: var(--terra); }
-    @media (max-width: 780px) {
-      .nav-links a:not(.nav-cta) { display: none; }
-    }
+    .nav-btn:hover { background: #0C3847; }
+    @media (max-width: 820px) { .nav a:not(.nav-btn) { display: none; } }
 
     .wrap {
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 0 24px 80px;
     }
 
-    /* Asymmetric Editorial Hero (inspired by maatirakatha.com) */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.25fr 0.9fr;
-      gap: 48px;
-      align-items: center;
-      padding: 56px 0 48px;
+    /* Original Broadsheet Hero: Left Editorial Pitch + Right Live Domain Distribution Chart */
+    .hero-band {
+      background:
+        radial-gradient(circle at 1px 1px, rgba(17, 75, 95, 0.07) 1px, transparent 0);
+      background-size: 22px 22px;
       border-bottom: 1px solid var(--line);
     }
-    @media (max-width: 920px) {
-      .hero { grid-template-columns: 1fr; gap: 36px; padding: 36px 0 36px; }
+    .hero {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 48px 24px 44px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 40px;
+      align-items: stretch;
     }
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--terra);
-      margin: 0 0 18px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 32px 24px; gap: 28px; }
     }
-    .eyebrow-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--terra);
-      display: inline-block;
-    }
-    .hero h1 {
-      font-family: var(--serif);
-      font-size: clamp(2.4rem, 4.8vw, 3.85rem);
-      font-weight: 500;
-      line-height: 1.04;
-      letter-spacing: -0.025em;
-      margin: 0 0 20px;
-      color: var(--ink);
-    }
-    .hero h1 .accent-line {
-      color: var(--terra);
-      display: block;
-    }
-    .hero-deck {
-      font-size: 1.03rem;
-      color: var(--ink-soft);
-      max-width: 540px;
-      margin: 0 0 28px;
-      line-height: 1.65;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .pill {
+    .kicker {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid var(--ink);
-      transition: all 0.16s ease;
-      font-family: var(--sans);
-    }
-    .pill-dark {
-      background: var(--ink);
-      color: #FFFDF8;
-    }
-    .pill-dark:hover { background: var(--terra); border-color: var(--terra); }
-    .pill-outline {
-      background: transparent;
-      color: var(--ink);
-      border-color: var(--line-strong);
-    }
-    .pill-outline:hover { border-color: var(--ink); background: var(--card); }
-
-    .quick-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.88rem;
-    }
-    .quick-links button {
-      background: none;
-      border: none;
-      padding: 0 0 2px;
-      font-family: var(--sans);
-      font-size: 0.88rem;
-      color: var(--ink-soft);
-      border-bottom: 1px solid var(--line-strong);
-      cursor: pointer;
-      transition: color 0.15s, border-color 0.15s;
-    }
-    .quick-links button:hover {
-      color: var(--terra);
-      border-bottom-color: var(--terra);
-    }
-
-    /* Right Hero: The 60-Second View — 3 Tilted Archival Cards */
-    .view60-label {
       font-family: var(--mono);
       font-size: 0.72rem;
-      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 14px 4px;
+      letter-spacing: 0.09em;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 5px 11px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+      font-weight: 500;
     }
-    .stack-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+      color: var(--ink);
     }
-    .stat-card {
-      border-radius: 16px;
-      padding: 20px 24px;
-      color: #FFFDF8;
+    .hero h1 em {
+      font-style: italic;
+      color: var(--ochre);
+    }
+    .hero-copy {
+      font-size: 1rem;
+      color: var(--ink-2);
+      max-width: 560px;
+      margin: 0 0 24px;
+      line-height: 1.62;
+    }
+
+    /* Crisp Ledger KPI Strip (our own signature, not tilted cards) */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: var(--card);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 600px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-cell {
+      padding: 14px 16px;
+      border-right: 1px solid var(--line);
       cursor: pointer;
-      border: none;
+      background: transparent;
+      border-top: none;
+      border-bottom: none;
+      border-left: none;
       text-align: left;
-      width: 100%;
-      box-shadow: 0 10px 24px rgba(28, 25, 23, 0.08);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: background 0.15s;
       font-family: var(--sans);
     }
-    .stat-card:hover {
-      transform: rotate(0deg) translateY(-2px) !important;
-      box-shadow: 0 14px 30px rgba(28, 25, 23, 0.14);
+    .kpi-cell:last-child { border-right: none; }
+    .kpi-cell:hover { background: var(--paper-tint); }
+    .kpi-val {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink);
+      display: block;
     }
-    .stat-card.c-terra { background: var(--terra-card); transform: rotate(-1.2deg); }
-    .stat-card.c-cobalt { background: var(--cobalt); transform: rotate(1deg); }
-    .stat-card.c-forest { background: var(--forest); transform: rotate(-0.8deg); }
-    .stat-card-top {
+    .kpi-val.c-teal { color: var(--teal); }
+    .kpi-val.c-sage { color: var(--sage); }
+    .kpi-val.c-ochre { color: var(--ochre); }
+    .kpi-lbl {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-top: 3px;
+      display: block;
+    }
+
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #FFF;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--teal); border-color: var(--teal); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--ink); background: var(--paper-tint); }
+
+    /* Right Hero Panel: Interactive Live Domain Bar Chart */
+    .chart-panel {
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(22, 21, 19, 0.04);
+    }
+    .chart-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 4px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
     }
-    .stat-card-num {
+    .chart-head h3 {
+      margin: 0;
       font-family: var(--serif);
-      font-size: 1.75rem;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
+      font-size: 1.15rem;
+      font-weight: 600;
     }
-    .stat-card-arrow { font-size: 1.1rem; opacity: 0.85; }
-    .stat-card-sub {
-      font-size: 0.88rem;
-      opacity: 0.92;
-      margin-bottom: 12px;
-    }
-    .stat-card-foot {
-      border-top: 1px solid rgba(255, 253, 248, 0.22);
-      padding-top: 10px;
+    .chart-head span {
       font-family: var(--mono);
-      font-size: 0.72rem;
-      opacity: 0.82;
-      letter-spacing: 0.02em;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .bars { display: flex; flex-direction: column; gap: 8px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 34px;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      padding: 3px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--sans);
+      transition: background 0.14s;
+    }
+    .bar-row:hover { background: var(--paper-tint); }
+    .bar-name {
+      font-size: 0.79rem;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+    }
+    .bar-track {
+      height: 8px;
+      background: var(--paper-tint);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 4px;
+      transition: width 0.35s ease;
+    }
+    .bar-row:nth-child(2) .bar-fill { background: var(--ochre); }
+    .bar-row:nth-child(3) .bar-fill { background: var(--sage); }
+    .bar-num {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink);
+      text-align: right;
+      font-weight: 600;
+    }
+    .chart-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
     }
 
-    /* Catalog Controls Section */
-    .catalog-head {
-      padding: 36px 0 18px;
+    /* Section Headers */
+    .sec-head {
+      padding: 44px 0 18px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 12px;
     }
-    .catalog-head h2 {
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ochre);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .sec-head h2 {
       font-family: var(--serif);
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 500;
       margin: 0;
       letter-spacing: -0.02em;
     }
-    .count-bar {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
 
-    .controls {
+    /* Catalog Toolbar */
+    .toolbar {
       display: grid;
-      grid-template-columns: 1fr auto auto;
+      grid-template-columns: 1fr auto auto auto;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    @media (max-width: 760px) { .controls { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .toolbar { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .toolbar { grid-template-columns: 1fr; } }
     input[type="search"], select {
       background: var(--card);
       color: var(--ink);
       border: 1px solid var(--line-strong);
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.94rem;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
       font-family: var(--sans);
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    input[type="search"]::placeholder { color: var(--muted); }
     input[type="search"]:focus, select:focus {
-      border-color: var(--terra);
-      box-shadow: 0 0 0 3px var(--terra-soft);
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-soft);
+    }
+
+    .view-switch {
+      display: inline-flex;
+      background: var(--paper-tint);
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      padding: 3px;
+    }
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .view-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
     .toggles {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
+    .toggle-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .toggle-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--card);
       border: 1px solid var(--line);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      color: var(--ink-soft);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: var(--ink-2);
       cursor: pointer;
       user-select: none;
-      transition: border-color 0.15s, background 0.15s;
     }
-    .toggle-pill:hover { border-color: var(--line-strong); }
-    .toggle-pill input { accent-color: var(--terra); cursor: pointer; }
+    .toggle-pill input { accent-color: var(--teal); cursor: pointer; }
+    .count-bar {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
 
-    /* Category Filter Strip */
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      padding-bottom: 24px;
+      gap: 7px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .chip {
-      background: var(--paper-deep);
-      color: var(--ink-soft);
-      border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.82rem;
-      font-family: var(--sans);
+      background: var(--card);
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.81rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s;
+      font-family: var(--sans);
+      transition: all 0.14s;
     }
-    .chip:hover { border-color: var(--line-strong); background: var(--card); }
-    .chip.active {
-      background: var(--ink);
-      color: #FFFDF8;
-      border-color: var(--ink);
-    }
-    .chip .chip-n {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      opacity: 0.72;
-      margin-left: 4px;
-    }
+    .chip:hover { border-color: var(--teal); color: var(--teal); }
+    .chip.active { background: var(--teal); color: #FFF; border-color: var(--teal); }
+    .chip .cn { font-family: var(--mono); font-size: 0.72rem; opacity: 0.75; margin-left: 4px; }
 
-    /* Editorial Cards Grid */
+    /* Cards View */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
     @media (max-width: 840px) { .grid { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px 24px;
+      border-radius: 12px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      gap: 11px;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
     .card:hover {
       border-color: var(--line-strong);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(28, 25, 23, 0.05);
+      box-shadow: 0 8px 22px rgba(22, 21, 19, 0.05);
     }
-    .card-eyebrow {
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .cat-label {
-      font-family: var(--mono);
-      font-size: 0.71rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--terra);
-      font-weight: 500;
-    }
-    .card-badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .badge {
+    .cat-tag {
       font-family: var(--mono);
       font-size: 0.7rem;
-      font-weight: 500;
-      padding: 3px 9px;
-      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      font-weight: 600;
     }
-    .b-offline { background: var(--forest-soft); color: var(--forest); }
-    .b-nov { background: var(--amber-soft); color: var(--amber); }
-    .b-nov-5 { background: var(--terra-soft); color: var(--terra); font-weight: 600; }
-    .b-clone { background: var(--paper-deep); color: var(--muted); }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+    .b-off { background: var(--sage-soft); color: var(--sage); }
+    .b-nov { background: var(--gold-soft); color: var(--gold); }
+    .b-nov5 { background: var(--ochre-soft); color: var(--ochre); font-weight: 600; }
+    .b-dup { background: var(--paper-tint); color: var(--muted); }
 
     .card h3 {
       margin: 0;
       font-family: var(--serif);
-      font-size: 1.42rem;
+      font-size: 1.32rem;
       font-weight: 500;
-      line-height: 1.22;
-      letter-spacing: -0.015em;
+      line-height: 1.24;
       color: var(--ink);
     }
-    .byline {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: -6px;
-    }
-    .problem-txt {
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-      margin: 0;
-    }
-    .problem-txt strong { color: var(--ink); font-weight: 600; }
-    .idea-box {
+    .byline { font-size: 0.81rem; color: var(--muted); margin-top: -5px; }
+    .prob { font-size: 0.9rem; color: var(--ink-2); margin: 0; }
+    .prob strong { color: var(--ink); }
+    .idea {
       background: var(--paper);
-      border-left: 3px solid var(--terra);
-      padding: 10px 14px;
-      border-radius: 0 10px 10px 0;
-      font-size: 0.89rem;
+      border-left: 3px solid var(--teal);
+      padding: 9px 13px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
       color: var(--ink);
     }
-    .idea-box span {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--terra);
+    .idea small {
       display: block;
-      margin-bottom: 3px;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--teal);
+      margin-bottom: 2px;
     }
-    .io-strip {
-      font-size: 0.82rem;
-      color: var(--ink-soft);
-      padding-top: 8px;
+    .io {
+      font-size: 0.81rem;
+      color: var(--ink-2);
       border-top: 1px dashed var(--line);
+      padding-top: 8px;
     }
-    .io-strip strong { color: var(--ink); font-weight: 600; }
-
-    .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+    .io strong { color: var(--ink); }
+    .stack { display: flex; flex-wrap: wrap; gap: 5px; }
     .tag {
       font-family: var(--mono);
-      font-size: 0.72rem;
-      background: var(--paper-deep);
-      color: var(--ink-soft);
-      padding: 3px 9px;
-      border-radius: 6px;
+      font-size: 0.71rem;
+      background: var(--paper-tint);
+      color: var(--ink-2);
+      padding: 2px 8px;
+      border-radius: 5px;
     }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 8px;
-    }
-    .btn {
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .link-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       text-decoration: none;
-      font-size: 0.83rem;
+      font-size: 0.81rem;
       font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 999px;
+      padding: 7px 13px;
+      border-radius: 7px;
       border: 1px solid var(--line-strong);
       color: var(--ink);
       background: var(--card);
-      transition: all 0.15s;
+      transition: all 0.14s;
     }
-    .btn:hover { border-color: var(--ink); background: var(--paper-deep); }
-    .btn-yt {
-      background: var(--terra);
-      border-color: var(--terra);
-      color: #FFFDF8;
+    .link-btn:hover { border-color: var(--ink); background: var(--paper-tint); }
+    .link-yt { background: var(--ochre); border-color: var(--ochre); color: #FFF; }
+    .link-yt:hover { background: #933A14; border-color: #933A14; color: #FFF; }
+
+    /* Compact Ledger Table View (CA-friendly!) */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
     }
-    .btn-yt:hover { background: #772B12; border-color: #772B12; color: #FFFDF8; }
+    table.ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+    table.ledger th {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--paper-tint);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line-strong);
+      white-space: nowrap;
+    }
+    table.ledger td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    table.ledger tr:last-child td { border-bottom: none; }
+    table.ledger tbody tr:hover { background: #FDFBF7; }
+    .tbl-title { font-family: var(--serif); font-size: 1rem; font-weight: 600; color: var(--ink); display: block; margin-bottom: 2px; }
+    .tbl-meta { font-size: 0.76rem; color: var(--muted); }
+    .tbl-links { display: flex; flex-direction: column; gap: 5px; white-space: nowrap; }
+    .tbl-links a {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--teal);
+    }
+    .tbl-links a.yt-a { color: var(--ochre); }
+    .tbl-links a:hover { text-decoration: underline; }
+
+    /* SYSTEM ARCHITECTURE SECTION (Visual Flow + Detailed Table) */
+    .arch-section {
+      margin-top: 64px;
+      padding-top: 44px;
+      border-top: 2px solid var(--ink);
+    }
+    .flow-diagram {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0 28px;
+      position: relative;
+    }
+    @media (max-width: 960px) { .flow-diagram { grid-template-columns: 1fr; } }
+    .flow-node {
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-top: 3px solid var(--teal);
+      border-radius: 10px;
+      padding: 16px;
+      position: relative;
+    }
+    .flow-node:nth-child(2) { border-top-color: var(--ink); }
+    .flow-node:nth-child(3) { border-top-color: var(--ochre); }
+    .flow-node:nth-child(4) { border-top-color: var(--sage); }
+    .flow-node:nth-child(5) { border-top-color: var(--gold); }
+    .flow-step {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .flow-node h4 {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+    .flow-node p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--ink-2);
+      line-height: 1.48;
+    }
+    .flow-arrow {
+      display: inline-block;
+      color: var(--ochre);
+      font-weight: 700;
+    }
+
+    .arch-table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+    }
+    table.arch-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+    table.arch-table th {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--ink);
+      color: #FAF8F4;
+      padding: 12px 15px;
+      white-space: nowrap;
+    }
+    table.arch-table td {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--ink-2);
+    }
+    table.arch-table tr:last-child td { border-bottom: none; }
+    table.arch-table td strong { color: var(--ink); }
+    table.arch-table code {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      background: var(--paper-tint);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--teal);
+    }
+    .cost-pill {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+    .cost-paid { background: var(--ochre-soft); color: var(--ochre); }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 56px 24px;
+      padding: 48px 20px;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 12px;
       color: var(--muted);
     }
 
     footer {
       margin-top: 56px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      border-top: 1px solid var(--line-strong);
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
     }
-    footer a { color: var(--terra); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+    footer a { color: var(--teal); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <header class="masthead">
     <div class="masthead-inner">
       <a class="brand" href="#">
-        <span class="brand-mark">CA</span>
-        <span>ICAI AI Index</span>
+        <span class="brand-seal">CA</span>
+        <span class="brand-name">ICAI AI Ledger</span>
+        <span class="brand-tag">Field Index · S1–S6</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav">
         <a href="#catalog">Catalog</a>
+        <a href="#architecture">System Architecture</a>
         <a href="#catalog" onclick="quickFilter('offline')">Offline-First</a>
         <a href="#catalog" onclick="quickFilter('standout')">5★ Standouts</a>
-        <a href="https://ai.icai.org/usecases.php" target="_blank" rel="noopener">Official Portal</a>
-        <a class="nav-cta" href="#catalog">Explore Index</a>
+        <a class="nav-btn" href="https://ai.icai.org/usecases.php" target="_blank" rel="noopener">Official ICAI Portal ↗</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
+  <div class="hero-band">
     <section class="hero">
       <div>
-        <p class="eyebrow">
-          <span>ICAI AI Committee</span>
-          <span class="eyebrow-dot"></span>
-          <span>Hackathons S1–S6</span>
-          <span class="eyebrow-dot"></span>
-          <span id="heroDate">Updated Dec 2026</span>
+        <div class="kicker">ICAI AI Committee · Hackathons S1–S6 · <span id="heroDate">Dec 2026</span></div>
+        <h1>Every ICAI AI tool, indexed by <em>real CA bottleneck.</em></h1>
+        <p class="hero-copy">
+          Hundreds of Chartered Accountants have shipped working AI tools across audit, GST, Ind AS, Form 3CD, and valuation. We structured and deduplicated them into one clean financial ledger — with direct links to every official demo.
         </p>
-        <h1>
-          ICAI AI Use Cases…
-          <span class="accent-line">as CAs actually build them.</span>
-        </h1>
-        <p class="hero-deck">
-          A clean, deduplicated field index of real AI tools built by Indian Chartered Accountants across audit, GST, income tax, Ind AS, MCA, and advisory. Filter by exact manual bottleneck — not vague portal tags.
-        </p>
-        <div class="hero-actions">
-          <a class="pill pill-dark" href="#catalog">Browse all use cases</a>
-          <button class="pill pill-outline" type="button" onclick="quickFilter('standout')">View 5★ standouts</button>
-        </div>
-        <div class="quick-links">
-          <button type="button" onclick="quickFilter('offline')">Offline &amp; privacy-first</button>
-          <button type="button" onclick="quickDomain('Statutory Audit & Financial Reporting')">Statutory Audit &amp; Ind AS</button>
-          <button type="button" onclick="quickDomain('GST & Indirect Tax')">GST &amp; ITC</button>
-          <button type="button" onclick="quickDomain('Tax Audit & Income Tax')">Tax Audit &amp; 3CD</button>
+
+        <div class="kpi-strip" id="kpiStrip"></div>
+
+        <div class="hero-btns">
+          <a class="btn-primary" href="#catalog">Explore the Ledger ↓</a>
+          <button class="btn-ghost" type="button" onclick="setView('table'); document.getElementById('catalog').scrollIntoView({behavior:'smooth'});">Open Table View</button>
+          <a class="btn-ghost" href="#architecture">How It Works</a>
         </div>
       </div>
 
-      <div>
-        <p class="view60-label">The 60-Second View</p>
-        <div class="stack-cards" id="stackCards"></div>
+      <div class="chart-panel">
+        <div>
+          <div class="chart-head">
+            <h3>Where CAs Are Actually Building</h3>
+            <span>Click any bar to filter</span>
+          </div>
+          <div class="bars" id="domainBars"></div>
+        </div>
+        <div class="chart-foot">
+          <span>Source: ai.icai.org + @theicai</span>
+          <span id="chartFootRight">10 clean domains</span>
+        </div>
       </div>
     </section>
+  </div>
 
+  <main class="wrap">
     <section id="catalog">
-      <div class="catalog-head">
-        <h2>Browse by Domain &amp; Problem</h2>
-        <div class="count-bar" id="countBar">Loading catalog…</div>
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">01 · Searchable Catalog</span>
+          <h2>Filter by Domain, Problem &amp; Privacy</h2>
+        </div>
+        <div class="count-bar" id="countBar">Loading ledger…</div>
       </div>
 
-      <div class="controls">
-        <input id="q" type="search" placeholder="Search problem, tool, Tally, Ind AS 118, GSTR-2B, Form 3CD, author…" />
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Search problem, Tally, Ind AS 118, GSTR-2B, Form 3CD, RERA, author…" />
         <select id="novelty">
           <option value="0">All novelty scores</option>
           <option value="5">5★ Standout only</option>
@@ -610,33 +836,152 @@
         <select id="sort">
           <option value="newest">Sort: Newest first</option>
           <option value="novelty">Sort: Highest novelty</option>
-          <option value="clones">Sort: Most repeated problems</option>
+          <option value="clones">Sort: Most repeated</option>
         </select>
+        <div class="view-switch" role="group" aria-label="View mode">
+          <button id="btnCards" class="view-btn active" type="button" onclick="setView('cards')">Cards</button>
+          <button id="btnTable" class="view-btn" type="button" onclick="setView('table')">Table</button>
+        </div>
       </div>
 
       <div class="toggles">
-        <label class="toggle-pill"><input type="checkbox" id="uniqueOnly" checked /> Unique ideas only</label>
-        <label class="toggle-pill"><input type="checkbox" id="offlineOnly" /> Offline / Privacy-first</label>
-        <label class="toggle-pill"><input type="checkbox" id="ytOnly" /> Has YouTube demo</label>
+        <div class="toggle-group">
+          <label class="toggle-pill"><input type="checkbox" id="uniqueOnly" checked /> Unique ideas only</label>
+          <label class="toggle-pill"><input type="checkbox" id="offlineOnly" /> Offline / Privacy-first</label>
+          <label class="toggle-pill"><input type="checkbox" id="ytOnly" /> Has YouTube link</label>
+        </div>
       </div>
 
       <div class="chips" id="domainChips"></div>
-      <div class="grid" id="grid"></div>
+      <div id="catalogContainer"></div>
+    </section>
+
+    <!-- VISUAL SYSTEM ARCHITECTURE & DETAILED TABLE -->
+    <section id="architecture" class="arch-section">
+      <div class="sec-head" style="padding-top: 0;">
+        <div>
+          <span class="sec-kicker">02 · System Architecture</span>
+          <h2>How This Pipeline Works End-to-End</h2>
+        </div>
+        <div class="count-bar">LOCAL-FIRST · ZERO BACKEND · INCREMENTAL SQLITE CACHE</div>
+      </div>
+
+      <!-- Visual 5-Stage Horizontal Flow -->
+      <div class="flow-diagram">
+        <div class="flow-node">
+          <div class="flow-step"><span>Stage 01</span><span class="flow-arrow">→</span></div>
+          <h4>Portal &amp; YouTube Ingest</h4>
+          <p>Scrapes <code>ai.icai.org</code> (376 written pages + 473 videos) and scans <code>@theicai</code> (5,626 videos) via <code>yt-dlp</code>.</p>
+        </div>
+        <div class="flow-node">
+          <div class="flow-step"><span>Stage 02</span><span class="flow-arrow">→</span></div>
+          <h4>Local SQLite Cache</h4>
+          <p>Stores raw HTML, cleaned text, and YouTube captions row-by-row in private <code>icai_ai.db</code> (gitignored).</p>
+        </div>
+        <div class="flow-node">
+          <div class="flow-step"><span>Stage 03</span><span class="flow-arrow">→</span></div>
+          <h4>Structured Extraction</h4>
+          <p>Vertex AI <code>gemini-3.8-flash</code> (thinking=0) converts each entry into strict 10-field JSON with a hard $0.50 cap.</p>
+        </div>
+        <div class="flow-node">
+          <div class="flow-step"><span>Stage 04</span><span class="flow-arrow">→</span></div>
+          <h4>TF-IDF Clustering</h4>
+          <p>Pure-Python cosine similarity groups near-duplicate clones inside each domain and flags the best representative.</p>
+        </div>
+        <div class="flow-node">
+          <div class="flow-step"><span>Stage 05</span><span>✓</span></div>
+          <h4>Static Web Ledger</h4>
+          <p>Exports compact <code>data.json</code> + <code>data.js</code> into <code>docs/</code> so it opens offline via <code>file://</code> or GitHub Pages.</p>
+        </div>
+      </div>
+
+      <!-- Detailed Architecture Reference Table -->
+      <div class="arch-table-wrap">
+        <table class="arch-table">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Script</th>
+              <th>Input Source</th>
+              <th>Engine / Method</th>
+              <th>Output &amp; Schema</th>
+              <th>Cost &amp; Guardrail</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Portal Index</strong></td>
+              <td><code>01_parse_portal.py</code></td>
+              <td><code>ai.icai.org/videos.php</code> &amp; <code>usecases.php</code></td>
+              <td><code>curl</code> + regex HTML parser (cached locally)</td>
+              <td>473 curated videos + 376 use-case stubs in SQLite</td>
+              <td><span class="cost-pill">$0.00</span> Local raw HTML cache</td>
+            </tr>
+            <tr>
+              <td><strong>2. Detail Pages</strong></td>
+              <td><code>02_fetch_usecase_details.py</code></td>
+              <td>376 <code>usecases_details.php?id=*</code> URLs</td>
+              <td>6-thread Python <code>urllib</code> + sidebar stripper</td>
+              <td>Full written problem/solution text + 149 direct YouTube URLs</td>
+              <td><span class="cost-pill">$0.00</span> Row-by-row SQLite resume</td>
+            </tr>
+            <tr>
+              <td><strong>3. YouTube Scan</strong></td>
+              <td><code>03_merge_youtube_catalog.py</code></td>
+              <td><code>youtube.com/@theicai/videos</code></td>
+              <td><code>uvx yt-dlp --flat-playlist --dump-json</code></td>
+              <td>5,626 videos scanned → 599 Hackathon/UC demos (+118 extra)</td>
+              <td><span class="cost-pill">$0.00</span> Metadata only, zero video downloads</td>
+            </tr>
+            <tr>
+              <td><strong>4. Caption Pull (v2)</strong></td>
+              <td><code>07_fetch_yt_captions.py</code></td>
+              <td>~455 YouTube-only Hackathon videos</td>
+              <td><code>yt-dlp --write-auto-sub</code> (<code>en-orig, hi-orig</code>)</td>
+              <td>Clean deduplicated VTT text stored in <code>video_transcripts</code></td>
+              <td><span class="cost-pill">$0.00</span> 1.2s sleep + 429 auto-backoff</td>
+            </tr>
+            <tr>
+              <td><strong>5. LLM Structuring</strong></td>
+              <td><code>05_extract_usecases.py</code></td>
+              <td>Trimmed 4,000-char text per entry</td>
+              <td>Vertex AI <code>gemini-3.8-flash</code> (JSON mode, <code>thinkingBudget=0</code>)</td>
+              <td><code>project_name</code>, <code>core_problem</code>, <code>unique_idea</code>, <code>domain</code>, <code>inputs/outputs</code>, <code>tech_stack</code>, <code>offline_ready</code>, <code>novelty_score</code></td>
+              <td><span class="cost-pill cost-paid">$0.3437 actual</span> 1-item test first, hard $0.50 cap, instant SQLite save</td>
+            </tr>
+            <tr>
+              <td><strong>6. Deduplicate &amp; Build</strong></td>
+              <td><code>06_build_site.py</code></td>
+              <td><code>extracted_usecases</code> + <code>portal_usecases</code></td>
+              <td>Pure-Python TF-IDF cosine similarity (≥ 0.38 within domain)</td>
+              <td><code>docs/data.json</code> + <code>docs/data.js</code> (411 KB) + static <code>docs/index.html</code></td>
+              <td><span class="cost-pill">$0.00</span> Raw text stays private via <code>.gitignore</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <footer>
       <div>All credit belongs to the <a href="https://ai.icai.org/" target="_blank" rel="noopener">ICAI AI Committee</a> and every Chartered Accountant presenter.</div>
-      <div>Every card links directly to the official ICAI portal or YouTube demo. Raw portal text is not mirrored.</div>
+      <div>Only structured metadata &amp; official links are published. Raw portal text and transcripts remain local.</div>
     </footer>
   </main>
 
-  <!-- Loads locally via file:// AND on GitHub Pages with zero CORS issues -->
   <script src="./data.js"></script>
   <script>
     let DATA = null;
     let activeDomain = "ALL";
+    let viewMode = "cards";
 
     const esc = (s) => (s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function setView(mode) {
+      viewMode = mode;
+      document.getElementById("btnCards").classList.toggle("active", mode === "cards");
+      document.getElementById("btnTable").classList.toggle("active", mode === "table");
+      renderCatalog();
+    }
 
     function quickFilter(mode) {
       activeDomain = "ALL";
@@ -646,7 +991,7 @@
       document.getElementById("novelty").value = (mode === "standout") ? "5" : "0";
       document.getElementById("sort").value = (mode === "standout") ? "novelty" : "newest";
       renderChips();
-      renderCards();
+      renderCatalog();
       document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
     }
 
@@ -655,59 +1000,65 @@
       document.getElementById("offlineOnly").checked = false;
       document.getElementById("novelty").value = "0";
       renderChips();
-      renderCards();
+      renderCatalog();
       document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
     }
 
-    function renderHeroCards() {
+    function renderHero() {
       const standouts = DATA.items.filter(i => i.novelty_score >= 5).length;
       const ytCount = DATA.items.filter(i => i.youtube_url).length;
-      document.getElementById("heroDate").textContent = "Updated " + DATA.generated_at;
-      document.getElementById("stackCards").innerHTML = `
-        <button class="stat-card c-terra" type="button" onclick="quickFilter('all')">
-          <div class="stat-card-top">
-            <span class="stat-card-num">${DATA.total_items} use cases</span>
-            <span class="stat-card-arrow">→</span>
-          </div>
-          <div class="stat-card-sub">Segregated across ${DATA.domains.length} clean CA practice domains</div>
-          <div class="stat-card-foot">${DATA.unique_clusters} unique ideas · ${ytCount} direct YouTube links</div>
+      document.getElementById("heroDate").textContent = DATA.generated_at;
+
+      document.getElementById("kpiStrip").innerHTML = `
+        <button class="kpi-cell" type="button" onclick="quickFilter('all')">
+          <span class="kpi-val">${DATA.total_items}</span>
+          <span class="kpi-lbl">Total Indexed</span>
         </button>
-        <button class="stat-card c-cobalt" type="button" onclick="quickFilter('standout')">
-          <div class="stat-card-top">
-            <span class="stat-card-num">${standouts} standouts</span>
-            <span class="stat-card-arrow">→</span>
-          </div>
-          <div class="stat-card-sub">5★ original domain engines — zero generic wrappers</div>
-          <div class="stat-card-foot">Ind AS 118 · RevGuard · ValuAI · RERai · ListAIble</div>
+        <button class="kpi-cell" type="button" onclick="quickFilter('standout')">
+          <span class="kpi-val c-ochre">${standouts}</span>
+          <span class="kpi-lbl">5★ Standouts</span>
         </button>
-        <button class="stat-card c-forest" type="button" onclick="quickFilter('offline')">
-          <div class="stat-card-top">
-            <span class="stat-card-num">${DATA.offline_ready_count} offline-ready</span>
-            <span class="stat-card-arrow">→</span>
-          </div>
-          <div class="stat-card-sub">Local-first desktop apps &amp; PII-masking privacy shields</div>
-          <div class="stat-card-foot">Built for real CA firms that never upload client books</div>
+        <button class="kpi-cell" type="button" onclick="quickFilter('offline')">
+          <span class="kpi-val c-sage">${DATA.offline_ready_count}</span>
+          <span class="kpi-lbl">Offline / Local</span>
+        </button>
+        <button class="kpi-cell" type="button" onclick="quickFilter('yt')">
+          <span class="kpi-val c-teal">${ytCount}</span>
+          <span class="kpi-lbl">YouTube Demos</span>
         </button>
       `;
+
+      const maxCount = Math.max(...DATA.domains.map(d => d.count), 1);
+      document.getElementById("domainBars").innerHTML = DATA.domains.map(d => {
+        const pct = Math.max(4, Math.round((d.count / maxCount) * 100));
+        return `
+          <button class="bar-row" type="button" onclick="quickDomain('${esc(d.name).replace(/'/g, "\\'")}')">
+            <span class="bar-name" title="${esc(d.name)}">${esc(d.name)}</span>
+            <span class="bar-track"><span class="bar-fill" style="width:${pct}%"></span></span>
+            <span class="bar-num">${d.count}</span>
+          </button>
+        `;
+      }).join("");
+      document.getElementById("chartFootRight").textContent = `${DATA.unique_clusters} unique clusters`;
     }
 
     function renderChips() {
       const el = document.getElementById("domainChips");
-      const allBtn = `<button class="chip ${activeDomain === "ALL" ? "active" : ""}" data-d="ALL">All Domains <span class="chip-n">${DATA.total_items}</span></button>`;
+      const allBtn = `<button class="chip ${activeDomain === "ALL" ? "active" : ""}" data-d="ALL">All <span class="cn">${DATA.total_items}</span></button>`;
       const btns = DATA.domains.map(d =>
-        `<button class="chip ${activeDomain === d.name ? "active" : ""}" data-d="${esc(d.name)}">${esc(d.name)} <span class="chip-n">${d.count}</span></button>`
+        `<button class="chip ${activeDomain === d.name ? "active" : ""}" data-d="${esc(d.name)}">${esc(d.name)} <span class="cn">${d.count}</span></button>`
       ).join("");
       el.innerHTML = allBtn + btns;
       el.querySelectorAll(".chip").forEach(btn => {
         btn.addEventListener("click", () => {
           activeDomain = btn.dataset.d;
           renderChips();
-          renderCards();
+          renderCatalog();
         });
       });
     }
 
-    function renderCards() {
+    function getFiltered() {
       const q = document.getElementById("q").value.trim().toLowerCase();
       const minNov = Number(document.getElementById("novelty").value);
       const sortBy = document.getElementById("sort").value;
@@ -739,52 +1090,101 @@
       } else {
         list.sort((a, b) => b.id - a.id);
       }
+      return list;
+    }
 
+    function renderCatalog() {
+      const list = getFiltered();
       document.getElementById("countBar").textContent = `SHOWING ${list.length} OF ${DATA.total_items} USE CASES`;
+      const container = document.getElementById("catalogContainer");
 
       if (!list.length) {
-        document.getElementById("grid").innerHTML = `<div class="empty-state">No use cases match your current filters. Try clearing the search or switching domain.</div>`;
+        container.innerHTML = `<div class="empty-state">No use cases match your current filters. Clear the search or switch domain.</div>`;
         return;
       }
 
-      document.getElementById("grid").innerHTML = list.map(it => `
-        <article class="card">
-          <div class="card-eyebrow">
-            <span class="cat-label">${esc(it.domain)}</span>
-            <div class="card-badges">
-              ${it.offline_ready ? `<span class="badge b-offline">Offline / Privacy</span>` : ""}
-              ${it.cluster_size > 1 ? `<span class="badge b-clone">+${it.cluster_size - 1} similar</span>` : ""}
-              <span class="badge ${it.novelty_score >= 5 ? "b-nov-5" : "b-nov"}">${it.novelty_score}★</span>
-            </div>
+      if (viewMode === "table") {
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="ledger">
+              <thead>
+                <tr>
+                  <th>Project &amp; Author</th>
+                  <th>Domain</th>
+                  <th>Core Problem &amp; Unique Idea</th>
+                  <th>Stack</th>
+                  <th>Score</th>
+                  <th>Links</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(it => `
+                  <tr>
+                    <td style="min-width:190px;">
+                      <span class="tbl-title">${esc(it.project_name)}</span>
+                      <span class="tbl-meta">${esc(it.author)}${it.published_date ? " · " + esc(it.published_date) : ""}</span>
+                      ${it.offline_ready ? `<div style="margin-top:4px;"><span class="badge b-off">Offline</span></div>` : ""}
+                    </td>
+                    <td style="min-width:150px;"><span class="cat-tag">${esc(it.domain)}</span></td>
+                    <td style="min-width:300px;">
+                      <div style="margin-bottom:5px;"><strong>Problem:</strong> ${esc(it.core_problem)}</div>
+                      <div style="color:var(--teal);"><strong>Idea:</strong> ${esc(it.unique_idea)}</div>
+                    </td>
+                    <td style="min-width:130px;">
+                      <div class="stack">${(it.tech_stack || []).slice(0, 4).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+                    </td>
+                    <td><span class="badge ${it.novelty_score >= 5 ? "b-nov5" : "b-nov"}">${it.novelty_score}★</span></td>
+                    <td>
+                      <div class="tbl-links">
+                        ${it.youtube_url ? `<a class="yt-a" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">YouTube ↗</a>` : ""}
+                        ${it.portal_url ? `<a href="${esc(it.portal_url)}" target="_blank" rel="noopener">Portal ↗</a>` : ""}
+                      </div>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
           </div>
+        `;
+        return;
+      }
 
-          <h3>${esc(it.project_name)}</h3>
-          <div class="byline">${esc(it.author)}${it.published_date ? " · " + esc(it.published_date) : ""}${it.target_user ? " · For " + esc(it.target_user) : ""}</div>
-
-          <p class="problem-txt"><strong>Problem:</strong> ${esc(it.core_problem)}</p>
-
-          <div class="idea-box">
-            <span>Unique Idea</span>
-            ${esc(it.unique_idea)}
-          </div>
-
-          ${it.inputs ? `<div class="io-strip"><strong>Inputs → Outputs:</strong> ${esc(it.inputs)} → ${esc(it.outputs)}</div>` : ""}
-
-          ${(it.tech_stack && it.tech_stack.length) ? `<div class="stack">${it.tech_stack.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
-
-          <div class="card-actions">
-            ${it.youtube_url ? `<a class="btn btn-yt" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ""}
-            ${it.portal_url ? `<a class="btn" href="${esc(it.portal_url)}" target="_blank" rel="noopener">ICAI Portal Page ↗</a>` : ""}
-          </div>
-        </article>
-      `).join("");
+      container.innerHTML = `
+        <div class="grid">
+          ${list.map(it => `
+            <article class="card">
+              <div class="card-top">
+                <span class="cat-tag">${esc(it.domain)}</span>
+                <div class="badges">
+                  ${it.offline_ready ? `<span class="badge b-off">Offline / Privacy</span>` : ""}
+                  ${it.cluster_size > 1 ? `<span class="badge b-dup">+${it.cluster_size - 1} similar</span>` : ""}
+                  <span class="badge ${it.novelty_score >= 5 ? "b-nov5" : "b-nov"}">${it.novelty_score}★</span>
+                </div>
+              </div>
+              <h3>${esc(it.project_name)}</h3>
+              <div class="byline">${esc(it.author)}${it.published_date ? " · " + esc(it.published_date) : ""}${it.target_user ? " · For " + esc(it.target_user) : ""}</div>
+              <p class="prob"><strong>Problem:</strong> ${esc(it.core_problem)}</p>
+              <div class="idea">
+                <small>Unique Idea</small>
+                ${esc(it.unique_idea)}
+              </div>
+              ${it.inputs ? `<div class="io"><strong>Inputs → Outputs:</strong> ${esc(it.inputs)} → ${esc(it.outputs)}</div>` : ""}
+              ${(it.tech_stack && it.tech_stack.length) ? `<div class="stack">${it.tech_stack.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+              <div class="actions">
+                ${it.youtube_url ? `<a class="link-btn link-yt" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ""}
+                ${it.portal_url ? `<a class="link-btn" href="${esc(it.portal_url)}" target="_blank" rel="noopener">ICAI Portal Page ↗</a>` : ""}
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
     }
 
     function boot(d) {
       DATA = d;
-      renderHeroCards();
+      renderHero();
       renderChips();
-      renderCards();
+      renderCatalog();
     }
 
     if (window.ICAI_CATALOG_DATA) {
@@ -799,8 +1199,8 @@
     }
 
     ["q", "novelty", "sort", "uniqueOnly", "offlineOnly", "ytOnly"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderCards);
-      document.getElementById(id).addEventListener("change", renderCards);
+      document.getElementById(id).addEventListener("input", renderCatalog);
+      document.getElementById(id).addEventListener("change", renderCatalog);
     });
   </script>
 </body>
