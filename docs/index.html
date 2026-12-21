@@ -535,6 +535,191 @@
       line-height: 1.24;
       color: var(--ink);
     }
+    .title-link {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.14s;
+    }
+    .title-link:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    .link-bp {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFF;
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+    .link-bp:hover { background: #0C3847; border-color: #0C3847; color: #FFF; }
+
+    /* Top-to-Bottom System Blueprint Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(22, 21, 19, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(22, 21, 19, 0.25);
+      padding: 26px 28px;
+      position: relative;
+    }
+    @media (max-width: 600px) { .modal { padding: 18px; } }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .modal-close:hover { background: var(--ink); color: #FFF; }
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.18;
+      margin: 6px 0 6px;
+      padding-right: 40px;
+    }
+    .modal-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+
+    /* Top-to-Bottom Visual Flow Table */
+    .bp-table-wrap {
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    table.bp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.bp-table th {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      background: var(--ink);
+      color: #FAF8F4;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    table.bp-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    table.bp-table tr:last-child td { border-bottom: none; }
+    .bp-step-col {
+      width: 165px;
+      background: var(--paper-tint);
+      border-right: 1px solid var(--line);
+    }
+    .bp-num {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ochre);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      display: block;
+    }
+    .bp-stage {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.86rem;
+      display: block;
+      margin-top: 2px;
+    }
+    .bp-down {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: block;
+    }
+    .bp-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bp-chip {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+    .bp-chip-out {
+      background: var(--sage-soft);
+      border-color: rgba(30, 99, 70, 0.28);
+      color: var(--sage);
+      font-weight: 500;
+    }
+    .bp-similar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+    .bp-similar h4 {
+      margin: 0 0 8px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+    }
+    .bp-sim-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bp-sim-btn {
+      background: var(--paper-tint);
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.81rem;
+      color: var(--teal);
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+    .bp-sim-btn:hover { background: var(--teal); color: #FFF; border-color: var(--teal); }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding-top: 4px;
+    }
     .byline { font-size: 0.81rem; color: var(--muted); margin-top: -5px; }
     .prob { font-size: 0.9rem; color: var(--ink-2); margin: 0; }
     .prob strong { color: var(--ink); }
@@ -968,6 +1153,11 @@
     </footer>
   </main>
 
+  <!-- Top-to-Bottom System Blueprint Modal -->
+  <div id="bpBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bpTitle">
+    <div class="modal" id="bpModal"></div>
+  </div>
+
   <script src="./data.js"></script>
   <script>
     let DATA = null;
@@ -1121,7 +1311,7 @@
                 ${list.map(it => `
                   <tr>
                     <td style="min-width:190px;">
-                      <span class="tbl-title">${esc(it.project_name)}</span>
+                      <button class="title-link tbl-title" type="button" onclick="openBlueprint(${it.id})">${esc(it.project_name)}</button>
                       <span class="tbl-meta">${esc(it.author)}${it.published_date ? " · " + esc(it.published_date) : ""}</span>
                       ${it.offline_ready ? `<div style="margin-top:4px;"><span class="badge b-off">Offline</span></div>` : ""}
                     </td>
@@ -1136,6 +1326,7 @@
                     <td><span class="badge ${it.novelty_score >= 5 ? "b-nov5" : "b-nov"}">${it.novelty_score}★</span></td>
                     <td>
                       <div class="tbl-links">
+                        <a href="#tool=${it.id}" onclick="event.preventDefault(); openBlueprint(${it.id})">How It Works ▸</a>
                         ${it.youtube_url ? `<a class="yt-a" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">YouTube ↗</a>` : ""}
                         ${it.portal_url ? `<a href="${esc(it.portal_url)}" target="_blank" rel="noopener">Portal ↗</a>` : ""}
                       </div>
@@ -1161,7 +1352,7 @@
                   <span class="badge ${it.novelty_score >= 5 ? "b-nov5" : "b-nov"}">${it.novelty_score}★</span>
                 </div>
               </div>
-              <h3>${esc(it.project_name)}</h3>
+              <h3><button class="title-link" type="button" onclick="openBlueprint(${it.id})">${esc(it.project_name)}</button></h3>
               <div class="byline">${esc(it.author)}${it.published_date ? " · " + esc(it.published_date) : ""}${it.target_user ? " · For " + esc(it.target_user) : ""}</div>
               <p class="prob"><strong>Problem:</strong> ${esc(it.core_problem)}</p>
               <div class="idea">
@@ -1171,6 +1362,7 @@
               ${it.inputs ? `<div class="io"><strong>Inputs → Outputs:</strong> ${esc(it.inputs)} → ${esc(it.outputs)}</div>` : ""}
               ${(it.tech_stack && it.tech_stack.length) ? `<div class="stack">${it.tech_stack.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
               <div class="actions">
+                <button class="link-btn link-bp" type="button" onclick="openBlueprint(${it.id})">How It Works ▸</button>
                 ${it.youtube_url ? `<a class="link-btn link-yt" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ""}
                 ${it.portal_url ? `<a class="link-btn" href="${esc(it.portal_url)}" target="_blank" rel="noopener">ICAI Portal Page ↗</a>` : ""}
               </div>
@@ -1180,11 +1372,162 @@
       `;
     }
 
+    function splitItems(str) {
+      return (str || "").split(/,|;/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function openBlueprint(id) {
+      if (!DATA) return;
+      const it = DATA.items.find(x => x.id === id);
+      if (!it) return;
+
+      const inputs = splitItems(it.inputs);
+      const outputs = splitItems(it.outputs);
+      const stack = it.tech_stack || [];
+      const siblings = DATA.items.filter(x => x.cluster_id === it.cluster_id && x.id !== it.id);
+
+      const archMode = it.offline_ready
+        ? "Offline / Local-First or Privacy-Masked — designed so sensitive client books stay protected."
+        : "Cloud / Web or Standard Workflow Automation.";
+
+      document.getElementById("bpModal").innerHTML = `
+        <button class="modal-close" type="button" aria-label="Close" onclick="closeBlueprint()">✕</button>
+        <div class="card-top" style="margin-bottom:4px;">
+          <span class="cat-tag">${esc(it.domain)}</span>
+          <div class="badges" style="margin-right:42px;">
+            ${it.offline_ready ? `<span class="badge b-off">Offline / Privacy</span>` : ""}
+            <span class="badge ${it.novelty_score >= 5 ? "b-nov5" : "b-nov"}">${it.novelty_score}★ Novelty</span>
+          </div>
+        </div>
+        <h2 class="modal-title" id="bpTitle">${esc(it.project_name)}</h2>
+        <div class="modal-sub">Built by <strong>${esc(it.author)}</strong>${it.published_date ? " · " + esc(it.published_date) : ""}${it.target_user ? " · Built for: " + esc(it.target_user) : ""}</div>
+
+        <div class="bp-table-wrap">
+          <table class="bp-table">
+            <thead>
+              <tr>
+                <th>Flow (Top → Down)</th>
+                <th>What Happens at This Step</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="bp-step-col">
+                  <span class="bp-num">Step 01</span>
+                  <span class="bp-stage">Manual Bottleneck</span>
+                  <span class="bp-down">↓ triggers workflow</span>
+                </td>
+                <td>
+                  <strong>For ${esc(it.target_user || "CA Teams")}:</strong> ${esc(it.core_problem)}
+                </td>
+              </tr>
+              <tr>
+                <td class="bp-step-col">
+                  <span class="bp-num">Step 02</span>
+                  <span class="bp-stage">Inputs Fed In</span>
+                  <span class="bp-down">↓ ingested by tool</span>
+                </td>
+                <td>
+                  ${inputs.length
+                    ? `<div class="bp-list">${inputs.map(x => `<span class="bp-chip">${esc(x)}</span>`).join("")}</div>`
+                    : `<span style="color:var(--muted);">Standard client records / documents</span>`}
+                </td>
+              </tr>
+              <tr>
+                <td class="bp-step-col">
+                  <span class="bp-num">Step 03</span>
+                  <span class="bp-stage">How the Engine Works</span>
+                  <span class="bp-down">↓ core intelligence</span>
+                </td>
+                <td>
+                  <div style="margin-bottom:6px;">${esc(it.unique_idea)}</div>
+                  <div style="font-size:0.81rem; color:var(--sage);"><strong>Privacy / Deployment:</strong> ${archMode}</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="bp-step-col">
+                  <span class="bp-num">Step 04</span>
+                  <span class="bp-stage">Tech Stack Used</span>
+                  <span class="bp-down">↓ powers processing</span>
+                </td>
+                <td>
+                  ${stack.length
+                    ? `<div class="stack">${stack.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>`
+                    : `<span style="color:var(--muted);">Not explicitly listed in portal summary</span>`}
+                </td>
+              </tr>
+              <tr>
+                <td class="bp-step-col">
+                  <span class="bp-num">Step 05</span>
+                  <span class="bp-stage">Final Deliverables</span>
+                  <span class="bp-down">✓ ready for CA review</span>
+                </td>
+                <td>
+                  ${outputs.length
+                    ? `<div class="bp-list">${outputs.map(x => `<span class="bp-chip bp-chip-out">${esc(x)}</span>`).join("")}</div>`
+                    : `<span style="color:var(--muted);">Structured report / automated output</span>`}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        ${siblings.length ? `
+          <div class="bp-similar">
+            <h4>Similar ICAI Tools Solving This Same Problem (${siblings.length})</h4>
+            <div class="bp-sim-links">
+              ${siblings.map(s => `<button class="bp-sim-btn" type="button" onclick="openBlueprint(${s.id})">${esc(s.project_name)} (${s.novelty_score}★) ▸</button>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="modal-actions">
+          ${it.youtube_url ? `<a class="link-btn link-yt" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">Watch Full Demo on YouTube ↗</a>` : ""}
+          ${it.portal_url ? `<a class="link-btn" href="${esc(it.portal_url)}" target="_blank" rel="noopener">Read Official ICAI Page ↗</a>` : ""}
+          <button class="link-btn" type="button" id="copyLinkBtn" onclick="copyToolLink(${it.id})">Copy Direct Link</button>
+        </div>
+      `;
+
+      document.getElementById("bpBackdrop").classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (location.hash !== "#tool=" + id) {
+        history.replaceState(null, "", "#tool=" + id);
+      }
+    }
+
+    function closeBlueprint() {
+      document.getElementById("bpBackdrop").classList.remove("open");
+      document.body.style.overflow = "";
+      if (location.hash.startsWith("#tool=")) {
+        history.replaceState(null, "", "#catalog");
+      }
+    }
+
+    function copyToolLink(id) {
+      const url = location.href.split("#")[0] + "#tool=" + id;
+      const btn = document.getElementById("copyLinkBtn");
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => {
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = "Copy Direct Link"), 1600);
+        });
+      }
+    }
+
+    document.getElementById("bpBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "bpBackdrop") closeBlueprint();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeBlueprint();
+    });
+
     function boot(d) {
       DATA = d;
       renderHero();
       renderChips();
       renderCatalog();
+      const m = location.hash.match(/^#tool=(\d+)$/);
+      if (m) openBlueprint(Number(m[1]));
     }
 
     if (window.ICAI_CATALOG_DATA) {
