@@ -1071,11 +1071,11 @@
             </tr>
             <tr>
               <td><strong>5. LLM Structuring</strong></td>
-              <td><code>05_extract_usecases.py</code></td>
-              <td>Trimmed 4,000-char text per entry</td>
+              <td><code>05_extract_usecases.py</code> + <code>08_extract_yt_videos.py</code></td>
+              <td>376 portal articles + 444 YouTube transcripts (trimmed 4k chars)</td>
               <td>Vertex AI <code>gemini-3.8-flash</code> (JSON mode, <code>thinkingBudget=0</code>)</td>
               <td><code>project_name</code>, <code>core_problem</code>, <code>unique_idea</code>, <code>domain</code>, <code>inputs/outputs</code>, <code>tech_stack</code>, <code>offline_ready</code>, <code>novelty_score</code></td>
-              <td><span class="cost-pill cost-paid">$0.3437 actual</span> 1-item test first, hard $0.50 cap, instant SQLite save</td>
+              <td><span class="cost-pill cost-paid">$0.7634 total</span> 820 items, 0 errors, instant SQLite cache</td>
             </tr>
             <tr>
               <td><strong>6. Deduplicate &amp; Build</strong></td>

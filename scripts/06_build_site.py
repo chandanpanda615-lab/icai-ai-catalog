@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deduplicate extracted use cases and build docs/data.json for GitHub Pages."""
+"""Merge portal_usecases (376) + YouTube Hackathon videos (444), deduplicate, and build docs/data.json + docs/data.js."""
 
 from __future__ import annotations
 
@@ -34,7 +34,9 @@ def tokenize(text: str) -> list[str]:
 
 def main() -> None:
     conn = sqlite3.connect(DB_PATH)
-    rows = conn.execute(
+
+    # 1. Portal written use cases (376)
+    portal_rows = conn.execute(
         """
         SELECT
             e.usecase_id,
@@ -58,15 +60,96 @@ def main() -> None:
         ORDER BY e.usecase_id DESC
         """
     ).fetchall()
+
+    # Lookup published_date and portal video link for YouTube videos if present in portal_videos
+    pv_meta = {
+        r[0]: (r[1], r[2])
+        for r in conn.execute(
+            "SELECT youtube_id, published_date, portal_id FROM portal_videos WHERE youtube_id IS NOT NULL"
+        ).fetchall()
+    }
+
+    # 2. YouTube Hackathon videos (444)
+    yt_rows = conn.execute(
+        """
+        SELECT
+            e.youtube_id,
+            e.project_name,
+            e.core_problem,
+            e.unique_idea,
+            e.domain,
+            e.inputs,
+            e.outputs,
+            e.tech_stack_json,
+            e.offline_ready,
+            e.target_user,
+            e.novelty_score,
+            t.title,
+            e.author,
+            t.url
+        FROM extracted_videos e
+        JOIN video_transcripts t ON e.youtube_id = t.youtube_id
+        ORDER BY e.novelty_score DESC, e.youtube_id ASC
+        """
+    ).fetchall()
     conn.close()
 
-    n = len(rows)
+    unified = []
+    for r in portal_rows:
+        unified.append(
+            {
+                "id": int(r[0]),
+                "source": "portal",
+                "project_name": r[1] or r[11],
+                "original_title": r[11] or "",
+                "core_problem": r[2] or "",
+                "unique_idea": r[3] or "",
+                "domain": r[4] or "Learning, Research & Other",
+                "inputs": r[5] or "",
+                "outputs": r[6] or "",
+                "tech_stack_json": r[7] or "[]",
+                "offline_ready": bool(r[8]),
+                "target_user": r[9] or "",
+                "novelty_score": int(r[10] or 3),
+                "author": r[12] or "",
+                "published_date": r[13] or "",
+                "youtube_url": r[14] or "",
+                "portal_url": r[15] or "",
+            }
+        )
+
+    for idx, r in enumerate(yt_rows, start=1001):
+        yt_id = r[0]
+        pub_date, pv_id = pv_meta.get(yt_id, ("", None))
+        portal_url = f"https://ai.icai.org/video_details.php?id={pv_id}" if pv_id else ""
+        unified.append(
+            {
+                "id": idx,
+                "source": "youtube",
+                "project_name": r[1] or r[11],
+                "original_title": r[11] or "",
+                "core_problem": r[2] or "",
+                "unique_idea": r[3] or "",
+                "domain": r[4] or "Learning, Research & Other",
+                "inputs": r[5] or "",
+                "outputs": r[6] or "",
+                "tech_stack_json": r[7] or "[]",
+                "offline_ready": bool(r[8]),
+                "target_user": r[9] or "",
+                "novelty_score": int(r[10] or 3),
+                "author": r[12] or "ICAI Hackathon Presenter",
+                "published_date": pub_date or "",
+                "youtube_url": r[13] or f"https://www.youtube.com/watch?v={yt_id}",
+                "portal_url": portal_url,
+            }
+        )
+
+    n = len(unified)
     docs_tokens = [
-        tokenize(f"{r[1]} {r[2]} {r[3]} {r[4]} {r[5]} {r[6]}")
-        for r in rows
+        tokenize(f"{u['project_name']} {u['core_problem']} {u['unique_idea']} {u['domain']} {u['inputs']} {u['outputs']}")
+        for u in unified
     ]
 
-    # Pure-Python TF-IDF + cosine similarity for clustering near-duplicates
     df: Counter[str] = Counter()
     for toks in docs_tokens:
         for w in set(toks):
@@ -94,11 +177,11 @@ def main() -> None:
         dot = sum(val * vj[k] for k, val in vi.items() if k in vj)
         return dot / (norms[i] * norms[j])
 
-    # Group items in the same domain with cosine >= 0.38
+    # Cluster near-duplicates within the same domain (cosine >= 0.38)
     adj: dict[int, list[int]] = defaultdict(list)
     for i in range(n):
         for j in range(i + 1, n):
-            if rows[i][4] == rows[j][4] and cosine(i, j) >= 0.38:
+            if unified[i]["domain"] == unified[j]["domain"] and cosine(i, j) >= 0.38:
                 adj[i].append(j)
                 adj[j].append(i)
 
@@ -110,18 +193,27 @@ def main() -> None:
             stack = [i]
             visited[i] = True
             while stack:
-                u = stack.pop()
-                comp.append(u)
-                for w in adj[u]:
-                    if not visited[w]:
-                        visited[w] = True
-                        stack.append(w)
+                u_idx = stack.pop()
+                comp.append(u_idx)
+                for w_idx in adj[u_idx]:
+                    if not visited[w_idx]:
+                        visited[w_idx] = True
+                        stack.append(w_idx)
             clusters.append(comp)
 
     cluster_meta = {}
     for cid, comp in enumerate(clusters, 1):
-        # Pick representative: highest novelty_score, then newest usecase_id
-        comp_sorted = sorted(comp, key=lambda idx: (rows[idx][10], rows[idx][0]), reverse=True)
+        # Pick representative: highest novelty_score, prefer has youtube_url, then portal written, then newest id
+        comp_sorted = sorted(
+            comp,
+            key=lambda idx: (
+                unified[idx]["novelty_score"],
+                1 if unified[idx]["youtube_url"] else 0,
+                1 if unified[idx]["source"] == "portal" else 0,
+                unified[idx]["id"],
+            ),
+            reverse=True,
+        )
         rep = comp_sorted[0]
         for idx in comp:
             cluster_meta[idx] = {
@@ -133,34 +225,37 @@ def main() -> None:
     items = []
     domain_counts: Counter[str] = Counter()
     offline_count = 0
-    for idx, r in enumerate(rows):
-        tech = []
+    yt_count = 0
+    for idx, u in enumerate(unified):
         try:
-            tech = json.loads(r[7] or "[]")
+            tech = json.loads(u["tech_stack_json"])
         except Exception:
             tech = []
         meta = cluster_meta[idx]
-        domain_counts[r[4]] += 1
-        if r[8]:
+        domain_counts[u["domain"]] += 1
+        if u["offline_ready"]:
             offline_count += 1
+        if u["youtube_url"]:
+            yt_count += 1
         items.append(
             {
-                "id": r[0],
-                "project_name": r[1] or r[11],
-                "original_title": r[11],
-                "core_problem": r[2],
-                "unique_idea": r[3],
-                "domain": r[4],
-                "inputs": r[5],
-                "outputs": r[6],
+                "id": u["id"],
+                "source": u["source"],
+                "project_name": u["project_name"],
+                "original_title": u["original_title"],
+                "core_problem": u["core_problem"],
+                "unique_idea": u["unique_idea"],
+                "domain": u["domain"],
+                "inputs": u["inputs"],
+                "outputs": u["outputs"],
                 "tech_stack": tech,
-                "offline_ready": bool(r[8]),
-                "target_user": r[9],
-                "novelty_score": r[10],
-                "author": r[12],
-                "published_date": r[13],
-                "youtube_url": r[14] or "",
-                "portal_url": r[15] or "",
+                "offline_ready": u["offline_ready"],
+                "target_user": u["target_user"],
+                "novelty_score": u["novelty_score"],
+                "author": u["author"],
+                "published_date": u["published_date"],
+                "youtube_url": u["youtube_url"],
+                "portal_url": u["portal_url"],
                 "cluster_id": meta["cluster_id"],
                 "cluster_size": meta["cluster_size"],
                 "is_unique_rep": meta["is_unique_rep"],
@@ -172,6 +267,7 @@ def main() -> None:
         "total_items": len(items),
         "unique_clusters": len(clusters),
         "offline_ready_count": offline_count,
+        "youtube_count": yt_count,
         "domains": [{"name": k, "count": v} for k, v in domain_counts.most_common()],
         "items": items,
     }
@@ -182,7 +278,10 @@ def main() -> None:
     OUT_JS.write_text(f"window.ICAI_CATALOG_DATA = {raw_json};\n", encoding="utf-8")
 
     print(f"Wrote {OUT_JSON} ({OUT_JSON.stat().st_size/1024:.1f} KB) + {OUT_JS.name}")
-    print(f"Total items: {len(items)} | Unique clusters: {len(clusters)} | Offline/Privacy-ready: {offline_count}")
+    print(
+        f"Total items: {len(items)} (portal={len(portal_rows)}, youtube={len(yt_rows)}) | "
+        f"Unique clusters: {len(clusters)} | Offline/Privacy: {offline_count} | Direct YouTube links: {yt_count}"
+    )
     print("\nClean Domain Breakdown:")
     for d, cnt in domain_counts.most_common():
         print(f"  {cnt:3d}  {d}")
