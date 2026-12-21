@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" fill="none">
+  <defs>
+    <linearGradient id="front" x2=".7" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eee4ff"/></linearGradient>
+    <linearGradient id="edge" x2="1" y2=".6"><stop stop-color="#ad8afa"/><stop offset=".6" stop-color="#6b3cdb"/><stop offset="1" stop-color="#ad8afa"/></linearGradient>
+    <linearGradient id="dark" x2=".9" y2="1"><stop stop-color="#ad8afa"/><stop offset=".65" stop-color="#6b3cdb"/><stop offset="1" stop-color="#6b3cdb"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="1" dy="7" stdDeviation="6" flood-color="#6b3cdb" flood-opacity=".26"/></filter>
+    <path id="star" d="M0-9Q0 0 8 0 0 0 0 9 0 0-8 0 0 0 0-9" fill="#6b3cdb"/>
+  </defs>
+  <g stroke="#ad8afa" opacity=".36">
+    <circle cx="150" cy="81" r="75"/><circle cx="150" cy="81" r="95" stroke-dasharray="3 6"/>
+    <path d="M18 101h34l20-20h38m86-9h36l15-15h32M56 128h28l16-16h124l17 17h32"/>
+    <circle cx="18" cy="101" r="3"/><circle cx="279" cy="57" r="3"/>
+  </g>
+  <use href="#star" transform="translate(70 66) scale(.8)"/><use href="#star" transform="translate(229 44)"/>
+  <use href="#star" transform="translate(243 105) scale(.6)"/>
+  <g stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
+    <g transform="rotate(-9 148 85)">
+      <rect x="89" y="33" width="106" height="95" rx="10" fill="url(#edge)"/>
+      <rect x="89" y="28" width="103" height="96" rx="9" fill="url(#front)" stroke="white" stroke-width="2"/>
+      <path d="M102 43h33m-33 9h18m-18 58h74" stroke="#bba3f8" stroke-width="4"/>
+      <path d="M108 98V86m15 12V75m15 23V81m15 17V68m15 30V54" stroke="url(#dark)" stroke-width="10" stroke-linecap="butt"/>
+      <path d="m104 75 19-13 14 6 22-21" stroke="#905dea" stroke-width="3"/>
+    </g>
+    <g transform="rotate(10 182 93)">
+      <path d="M183 66a36 36 0 1 0 37 37h-37z" fill="#562cb6"/>
+      <path d="M181 60a36 36 0 1 0 37 37h-37z" fill="url(#dark)" stroke="#f5edff" stroke-width="1.5"/>
+      <path d="M188 54a37 37 0 0 1 37 37h-37z" fill="url(#front)" stroke="#ab8df5" stroke-width="2"/>
+      <path d="m181 97 24 26" stroke="#d0bfff" stroke-width="2"/>
+    </g></g>
+</svg>

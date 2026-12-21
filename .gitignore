@@ -8,3 +8,6 @@ raw/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Local browser checks and preview captures
+/output/playwright/

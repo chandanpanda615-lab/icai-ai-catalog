@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System architecture · ICAI AI Catalog</title>
+  <link rel="stylesheet" href="catalog.css">
+  <link rel="icon" href="mark.svg">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="./index.html"><img src="mark.svg" alt="">ICAI AI Catalog</a>
+    <a href="./index.html#about">← Back to catalog</a>
+  </div></header>
+  <main class="wrap architecture">
+    <h1>System architecture</h1>
+    <p>How the directory turns public presentations into searchable entries</p>
+    <ol>
+      <li><strong>Collect sources.</strong> Python scripts index the ICAI portal and YouTube channel. The local SQLite database holds source pages, metadata and captions.</li>
+      <li><strong>Extract fields.</strong> Gemini summarises the problem, method, audience, technology and outputs. Each summary includes an estimate of originality and a privacy flag.</li>
+      <li><strong>Group similar entries.</strong> The build compares TF-IDF vectors within each practice area. Entries linked by a cosine similarity of 0.38 or higher form a group. The representative has the highest novelty score, with ties favouring a demo, then a portal entry and finally a higher ID.</li>
+      <li><strong>Publish the index.</strong> GitHub Pages serves static files. Search and filters run in the browser using data.js. The raw pages, transcripts and SQLite database stay private.</li>
+    </ol>
+    <h2>Build details</h2>
+      <div class="arch-table-wrap">
+        <table class="arch-table">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Script</th>
+              <th>Input Source</th>
+              <th>Engine / Method</th>
+              <th>Output &amp; Schema</th>
+              <th>Cost &amp; Guardrail</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Portal Index</strong></td>
+              <td><code>01_parse_portal.py</code></td>
+              <td><code>ai.icai.org/videos.php</code> &amp; <code>usecases.php</code></td>
+              <td><code>curl</code> + regex HTML parser (cached locally)</td>
+              <td>473 curated videos + 376 use-case stubs in SQLite</td>
+              <td><span class="cost-pill">$0.00</span> Local raw HTML cache</td>
+            </tr>
+            <tr>
+              <td><strong>2. Detail Pages</strong></td>
+              <td><code>02_fetch_usecase_details.py</code></td>
+              <td>376 <code>usecases_details.php?id=*</code> URLs</td>
+              <td>6-thread Python <code>urllib</code> + sidebar stripper</td>
+              <td>Full written problem/solution text + 149 direct YouTube URLs</td>
+              <td><span class="cost-pill">$0.00</span> Row-by-row SQLite resume</td>
+            </tr>
+            <tr>
+              <td><strong>3. YouTube Scan</strong></td>
+              <td><code>03_merge_youtube_catalog.py</code></td>
+              <td><code>youtube.com/@theicai/videos</code></td>
+              <td><code>uvx yt-dlp --flat-playlist --dump-json</code></td>
+              <td>5,626 videos scanned → 599 Hackathon/UC demos (+118 extra)</td>
+              <td><span class="cost-pill">$0.00</span> Metadata only, zero video downloads</td>
+            </tr>
+            <tr>
+              <td><strong>4. Caption Pull (v2)</strong></td>
+              <td><code>07_fetch_yt_captions.py</code></td>
+              <td>~455 YouTube-only Hackathon videos</td>
+              <td><code>yt-dlp --write-auto-sub</code> (<code>en-orig, hi-orig</code>)</td>
+              <td>Clean deduplicated VTT text stored in <code>video_transcripts</code></td>
+              <td><span class="cost-pill">$0.00</span> 2.0s sleep + 429 auto-backoff</td>
+            </tr>
+            <tr>
+              <td><strong>5. LLM Structuring</strong></td>
+              <td><code>05_extract_usecases.py</code> + <code>08_extract_yt_videos.py</code></td>
+              <td>376 portal articles + 444 YouTube transcripts (trimmed 4k chars)</td>
+              <td>Vertex AI <code>gemini-3.8-flash</code> (JSON mode, <code>thinkingBudget=0</code>)</td>
+              <td><code>project_name</code>, <code>core_problem</code>, <code>unique_idea</code>, <code>domain</code>, <code>inputs/outputs</code>, <code>tech_stack</code>, <code>offline_ready</code>, <code>novelty_score</code></td>
+              <td><span class="cost-pill cost-paid">$0.7634 total</span> 820 items, 0 errors, instant SQLite cache</td>
+            </tr>
+            <tr>
+              <td><strong>6. Deduplicate &amp; Build</strong></td>
+              <td><code>06_build_site.py</code></td>
+              <td><code>extracted_usecases</code> + <code>portal_usecases</code></td>
+              <td>Pure-Python TF-IDF cosine similarity (≥ 0.38 within domain)</td>
+              <td><code>docs/data.json</code> + <code>docs/data.js</code> + static <code>docs/index.html</code></td>
+              <td><span class="cost-pill">$0.00</span> Raw text stays private via <code>.gitignore</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+  </main>
+</body>
+</html>
