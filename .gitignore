@@ -1,0 +1,10 @@
+# Raw scraped HTML, logs, transcripts, and local SQLite DB stay private
+raw/
+*.db
+*.db-journal
+*.jsonl
+*.log
+.env
+__pycache__/
+*.pyc
+.DS_Store

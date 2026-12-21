@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICAI AI Use Cases Catalog — Searchable & Deduplicated</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 16px 64px; }
+    header { margin-bottom: 20px; }
+    h1 { margin: 0 0 6px; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    .stats {
+      display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; font-size: 0.88rem;
+    }
+    .stat strong { color: var(--accent); font-size: 1.05rem; margin-right: 4px; }
+    .controls {
+      display: grid; grid-template-columns: 1fr auto auto; gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 760px) { .controls { grid-template-columns: 1fr; } }
+    input[type="search"], select {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 14px; font-size: 0.95rem; outline: none;
+    }
+    input[type="search"]:focus, select:focus { border-color: var(--accent); }
+    .toggles {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      margin-bottom: 14px; font-size: 0.9rem; color: var(--muted);
+    }
+    .toggles label {
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; color: var(--text);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .chip {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--text); }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .count-bar { color: var(--muted); font-size: 0.88rem; margin-bottom: 12px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card h3 { margin: 0; font-size: 1.04rem; line-height: 1.3; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-domain { background: var(--accent-soft); color: var(--accent); }
+    .b-offline { background: var(--green-soft); color: var(--green); }
+    .b-nov { background: var(--amber-soft); color: var(--amber); }
+    .b-clone { background: #334155; color: #cbd5e1; }
+    .meta { font-size: 0.8rem; color: var(--muted); }
+    .field { font-size: 0.88rem; }
+    .field strong { color: #cbd5e1; }
+    .stack { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      font-size: 0.74rem; background: #0f172a; border: 1px solid var(--border);
+      color: #cbd5e1; padding: 2px 8px; border-radius: 6px;
+    }
+    .links { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .btn {
+      text-decoration: none; font-size: 0.82rem; font-weight: 600;
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      color: var(--text); background: #0f172a;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-yt { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .btn-yt:hover { border-color: #ef4444; color: #fecaca; }
+    footer {
+      margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.82rem;
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>ICAI AI Use Cases Catalog</h1>
+      <p class="sub">Searchable, deduplicated index of AI tools built by Chartered Accountants for ICAI AI Hackathons. Filter by real manual problem, domain, offline privacy, or tech stack.</p>
+      <div class="stats" id="stats"></div>
+    </header>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search problem, tool, Tally, Ind AS 118, GSTR-2B, Form 3CD, author..." />
+      <select id="novelty">
+        <option value="0">All novelty scores</option>
+        <option value="5">5★ Standout only</option>
+        <option value="4">4★+ Strong & above</option>
+        <option value="3">3★+ Solid & above</option>
+      </select>
+      <select id="sort">
+        <option value="newest">Sort: Newest first</option>
+        <option value="novelty">Sort: Highest novelty</option>
+        <option value="clones">Sort: Most repeated problems</option>
+      </select>
+    </div>
+
+    <div class="toggles">
+      <label><input type="checkbox" id="uniqueOnly" checked /> Unique ideas only (hide near-duplicates)</label>
+      <label><input type="checkbox" id="offlineOnly" /> Offline / Privacy-first only</label>
+      <label><input type="checkbox" id="ytOnly" /> Has YouTube demo link</label>
+    </div>
+
+    <div class="chips" id="domainChips"></div>
+    <div class="count-bar" id="countBar">Loading catalog...</div>
+    <div class="grid" id="grid"></div>
+
+    <footer>
+      All credit belongs to the <a href="https://ai.icai.org/" target="_blank" rel="noopener">ICAI AI Committee</a> and the original Chartered Accountant presenters. Every card links directly to the official ICAI portal page or YouTube demo. Raw portal text is not mirrored.
+    </footer>
+  </div>
+
+  <script>
+    let DATA = null;
+    let activeDomain = "ALL";
+
+    const esc = (s) => (s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function renderStats() {
+      document.getElementById("stats").innerHTML = `
+        <div class="stat"><strong>${DATA.total_items}</strong> Total use cases</div>
+        <div class="stat"><strong>${DATA.unique_clusters}</strong> Unique ideas</div>
+        <div class="stat"><strong>${DATA.offline_ready_count}</strong> Offline / Privacy-ready</div>
+        <div class="stat">Updated <strong>${esc(DATA.generated_at)}</strong></div>
+      `;
+    }
+
+    function renderChips() {
+      const el = document.getElementById("domainChips");
+      const allBtn = `<button class="chip ${activeDomain === "ALL" ? "active" : ""}" data-d="ALL">All (${DATA.total_items})</button>`;
+      const btns = DATA.domains.map(d =>
+        `<button class="chip ${activeDomain === d.name ? "active" : ""}" data-d="${esc(d.name)}">${esc(d.name)} (${d.count})</button>`
+      ).join("");
+      el.innerHTML = allBtn + btns;
+      el.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeDomain = btn.dataset.d;
+          renderChips();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const minNov = Number(document.getElementById("novelty").value);
+      const sortBy = document.getElementById("sort").value;
+      const uniqueOnly = document.getElementById("uniqueOnly").checked;
+      const offlineOnly = document.getElementById("offlineOnly").checked;
+      const ytOnly = document.getElementById("ytOnly").checked;
+
+      let list = DATA.items.filter(it => {
+        if (activeDomain !== "ALL" && it.domain !== activeDomain) return false;
+        if (uniqueOnly && !it.is_unique_rep) return false;
+        if (offlineOnly && !it.offline_ready) return false;
+        if (ytOnly && !it.youtube_url) return false;
+        if (it.novelty_score < minNov) return false;
+        if (q) {
+          const hay = [
+            it.project_name, it.original_title, it.core_problem, it.unique_idea,
+            it.domain, it.inputs, it.outputs, it.author, it.target_user,
+            (it.tech_stack || []).join(" ")
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sortBy === "novelty") {
+        list.sort((a, b) => (b.novelty_score - a.novelty_score) || (b.id - a.id));
+      } else if (sortBy === "clones") {
+        list.sort((a, b) => (b.cluster_size - a.cluster_size) || (b.novelty_score - a.novelty_score));
+      } else {
+        list.sort((a, b) => b.id - a.id);
+      }
+
+      document.getElementById("countBar").textContent = `Showing ${list.length} of ${DATA.total_items} use cases`;
+
+      document.getElementById("grid").innerHTML = list.map(it => `
+        <article class="card">
+          <div class="card-top">
+            <h3>${esc(it.project_name)}</h3>
+            <span class="badge b-nov">${it.novelty_score}★</span>
+          </div>
+          <div class="badges">
+            <span class="badge b-domain">${esc(it.domain)}</span>
+            ${it.offline_ready ? `<span class="badge b-offline">Offline / Privacy</span>` : ""}
+            ${it.cluster_size > 1 ? `<span class="badge b-clone">+${it.cluster_size - 1} similar</span>` : ""}
+          </div>
+          <div class="meta">${esc(it.author)}${it.published_date ? " · " + esc(it.published_date) : ""}${it.target_user ? " · For: " + esc(it.target_user) : ""}</div>
+          <div class="field"><strong>Problem:</strong> ${esc(it.core_problem)}</div>
+          <div class="field"><strong>Unique idea:</strong> ${esc(it.unique_idea)}</div>
+          ${it.inputs ? `<div class="field"><strong>Inputs → Outputs:</strong> ${esc(it.inputs)} → ${esc(it.outputs)}</div>` : ""}
+          ${(it.tech_stack && it.tech_stack.length) ? `<div class="stack">${it.tech_stack.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+          <div class="links">
+            ${it.youtube_url ? `<a class="btn btn-yt" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">Watch on YouTube</a>` : ""}
+            ${it.portal_url ? `<a class="btn" href="${esc(it.portal_url)}" target="_blank" rel="noopener">ICAI Portal</a>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    fetch("./data.json")
+      .then(r => r.json())
+      .then(d => {
+        DATA = d;
+        renderStats();
+        renderChips();
+        renderCards();
+      })
+      .catch(err => {
+        document.getElementById("countBar").textContent = "Could not load data.json (open via local server or GitHub Pages): " + err;
+      });
+
+    ["q", "novelty", "sort", "uniqueOnly", "offlineOnly", "ytOnly"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderCards);
+      document.getElementById(id).addEventListener("change", renderCards);
+    });
+  </script>
+</body>
+</html>
